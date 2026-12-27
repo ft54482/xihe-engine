@@ -108,15 +108,69 @@ flowchart LR
 
 ---
 
-## 4. High-Level Engineering Philosophy (Trade-Secret Safe)
+## 4. Deep Architecture & Six First-Principles Breakthroughs (Trade-Secret Safe)
 
-> To protect proprietary IP and our commercial partners' competitive edge, this showcase outlines high-level systems design principles without exposing internal kernel source code, quantization recipes, scheduling thresholds, or binary layouts.
+> **For Systems Architects & Infrastructure Leaders**: To protect proprietary IP and our commercial partners' moat, this section presents the **underlying hardware physics, mathematical failure modes, and architectural breakthroughs** behind Xihe — without exposing internal CUDA kernels, quantization recipes, scheduling parameters, or binary layouts.
 
-1. **Zero-Framework Bare-Metal Execution**: Pure C++20/CUDA single-process architecture across multimodal encoding, joint diffusion, 3D causal decoding, and muxing — precompiled native machine code with zero Python, zero PyTorch, and zero JIT warmup spikes.
-2. **Distribution-Reshaping Low-Bit Compute & Sensitive-Path Precision Protection**: First-principles numerical redesign for modern Tensor Cores paired with strict high-precision isolation on perceptual bottlenecks, unlocking 15s 768p joint A/V on 32 GB silicon without sacrificing visual or acoustic realism.
-3. **Structure-Aware Spatiotemporal Sparsity & Lifecycle Memory Orchestration**: Hardware-aligned sparse execution and dual-mode memory topology (full residency on 96 GB; tight zero-copy staging on 32 GB and future lower-VRAM tiers).
-4. **Trajectory-Aware Dual-Mode Request Routing**: Zero-overhead per-request separation between exact full-step VIP fidelity and high-throughput accelerated lanes on a single resident engine.
-5. **Serverless-First Direct Weight Loading & Instant Host RAM Reclamation**: High-throughput parallel direct I/O over cloud storage combined with immediate post-upload host memory release, solving both slow cold starts and host memory ceilings simultaneously.
+```mermaid
+flowchart TB
+    subgraph CORE["Xihe Native Engine · Six First-Principles Pillars (265K+ LOC Pure C++20/CUDA)"]
+        P1["1. Bare-Metal Deterministic Arena<br/>Zero Framework · Zero PTX JIT · Zero Fragmentation"]
+        P2["2. Outlier-Reshaping Low-Bit + Precision Redlines<br/>Orthogonal Balancing · Sensitive-Path Isolation · Decoupled Sideband"]
+        P3["3. Roofline-Driven Spatiotemporal Sparsity<br/>On-Chip Pipeline · Zero Register Spill · ~600 TOP/s"]
+        P4["4. Trajectory-Aware Dual-Mode Engine<br/>Single Weights · Zero VRAM Overhead · Per-Request VIP Isolation"]
+        P5["5. Storage-Aware Direct Cold Boot<br/>Parallel Direct Load + Immediate Host RAM Reclamation"]
+        P6["6. Decoupled Multi-Tier Memory Hierarchy<br/>96GB Resident → 32GB Pipelined → 24/16/12GB Roadmap"]
+    end
+
+    subgraph BIZ["Three Compounding Commercial Flywheels"]
+        B1["4.5× Faster Cold Start (~20s) + Aggressive Scale-to-Zero<br/>Near-Zero Idle GPU Burn"]
+        B2["Host RAM −95% to −97% (~1.2GB)<br/>Eliminates Expensive High-RAM Servers"]
+        B3["Multi-Tier API Pricing + Global Idle-GPU Network<br/>Flagship VIP · High-Margin Elastic · One-Click Desktop"]
+    end
+
+    P1 & P5 --> B1
+    P1 & P5 & P6 --> B2
+    P2 & P3 & P4 & P6 --> B3
+```
+
+### 1. Bare-Metal Deterministic Execution: Eliminating Graph Overhead, JIT Spikes & Fragmentation OOM
+- **The Industry Pain Point**: Across a 33B-class multimodal pipeline (multimodal encoder → joint diffusion backbone → 3D causal video decoder → audio decoder → upscaling), Python/PyTorch dynamic-graph runtimes suffer three compounding taxes: host launch bubbles across fine-grained ops, allocator fragmentation across heterogeneous stage footprints ("OOM with 4–6 GB still free"), and unpredictable runtime JIT compilation stalls on freshly booted serverless nodes.
+- **First-Principles Solution**: Xihe removes Python and external ML frameworks entirely in favor of a single-process C++20/CUDA engine featuring **compile-time-bounded deterministic Arena memory leases** (statically proving peak VRAM before execution begins) and **target-native precompiled machine code** with zero runtime PTX JIT and zero local register stack spilling.
+- **Proven Result**: Full 15-second high-resolution joint A/V runs cleanly inside `≤ 26.8 GB` peak VRAM on consumer 32 GB silicon; 96 GB workstation nodes switch automatically to full 5-stage residency, shrinking per-request host-to-device PCIe traffic to hundreds of kilobytes.
+
+### 2. Distribution-Reshaping Low-Bit Compute & Heterogeneous Precision Redlines
+- **The Industry Pain Point**: Naive low-bit quantization degrades multimodal diffusion into waxy plastic textures, broken high-frequency details, and audible audio clipping — while statically merging low-step fine-tuned adapters into low-bit backbones quietly destroys fine-tuning gains.
+- **The Physics & Math**:
+  1. High-dimensional joint audiovisual layers exhibit **heavy-tailed outlier kurtosis** across channels; naive quantization lets a handful of extreme channels stretch the quantization grid and starve every normal channel of effective bits;
+  2. **Cross-modal error sensitivity spans orders of magnitude**: continuous acoustic waveforms amplify tiny quantization noise floors across temporal decoding far more severely than redundant visual blocks;
+  3. **Low-step adapter signal-to-noise floor**: whenever an adapter's weight delta norm sits significantly below the base quantization step size, offline static fusion allows base quantization noise to swamp the learned update direction.
+- **First-Principles Solution**: Xihe reshapes activation energy distributions via **mathematical orthogonal transforms** prior to low-bit Tensor Core execution, enforces **hard heterogeneous precision redlines** around perceptually sensitive subsystems (such as acoustic reconstruction), and decouples high-precision low-rank sidebands from low-bit backbones for next-generation low-step research.
+
+### 3. Blackwell Roofline-Driven Spatiotemporal Sparsity: Beating the "Paper FLOPs" Illusion
+- **The Industry Pain Point**: 15-second high-resolution joint A/V sequences scale to tens of thousands of tokens where quadratic dense attention dominates runtime — yet many academic/open-source sparse methods cut theoretical FLOPs while actually running *slower* on real GPUs due to irregular memory access, extra CTA synchronization barriers, and register spilling.
+- **The Physics**: Real modern silicon throughput is bounded by **on-chip SRAM bandwidth, register-file residency, and compute/memory pipeline overlap**, not raw theoretical MAC counts.
+- **First-Principles Solution**: Engineered backward from the **NVIDIA Blackwell Roofline**, Xihe's native CUDA sparse attention leverages 3D spatiotemporal locality with hardware-aligned block sparsity, overlapping quantization, statistical reuse, and asynchronous prefetch in a single on-chip pipeline with **zero local register spill**.
+- **Proven Result**: Sustained **`~600 TOP/s`** effective throughput on real Blackwell silicon (**`>2.5×`** vs standard BF16), driving **`4.26×`** core generation speedup on 15s multi-reference workloads vs early dense baselines.
+
+### 4. Trajectory-Aware Dual-Mode Request Routing: Serving Flagship VIP & High-Margin Elastic Tiers on One Engine
+- **The Industry Pain Point**: Commercial API platforms face a painful split: strict full-step inference limits margins on high-volume traffic, while blanket step-skipping breaks fine physical hand/object motion and alienates enterprise SLAs; running duplicate weights or separate fleets doubles VRAM and fragments utilization.
+- **The Physics**: Diffusion / flow-matching trajectory curvature is highly non-uniform — early composition and high-frequency motion transitions carry steep curvature that cannot be approximated blindly, whereas smoother mid-to-late segments exhibit strong dynamical continuity.
+- **First-Principles Solution**: On a **single resident process, single weight copy, and zero additional VRAM**, Xihe provides **strict per-request dual-mode isolation** — locking VIP traffic unconditionally to 100% exact full-step determinism (zero cross-request drift even under interleaved traffic) while routing elastic standard traffic through trajectory-aware adaptive reuse with automatic fallback guards.
+- **Proven Result**: **`27%–31%` faster** on elastic standard workloads with zero retraining and zero extra VRAM or storage.
+
+### 5. Storage-Topology-Aware Direct Cold Boot & Instant Host RAM Reclamation
+- **The Industry Pain Point**: Multi-gigabyte diffusion weights loaded through conventional OS memory-mapped I/O suffer single-threaded page-fault stalls (90s+ cold starts) over cloud network filesystems while pinning 25–32 GB of host RAM per GPU — crippling serverless elasticity and aggressive shutdown economics.
+- **The Physics**: Distributed cloud filesystems and local container block devices exhibit opposite concurrency profiles (the former requires controlled parallel large-block direct reads to saturate aggregate bandwidth, while the latter throttles under naive multi-threaded direct streams); furthermore, keeping read-only file pages pinned in host RAM after GPU upload yields zero inference benefit.
+- **First-Principles Solution**: Xihe's **storage-topology-aware parallel direct weight loader** adapts automatically to the underlying storage and single/multi-GPU topology under a tight bounded host buffer cap, followed by **immediate post-upload host memory reclamation**.
+- **Proven Result**: Distributed cloud storage cold warmup drops from **`~90 s` to `~20 s` (`4.5×` faster)**, single-GPU container block storage speeds up **`2.05×`**, and resident host RAM shrinks from **`25–32 GB` to `~1.0–1.2 GB` (`−95%` to `−97%`)** — unlocking aggressive scale-to-zero economics and eliminating high-RAM host requirements.
+
+### 6. Decoupled Multi-Tier Memory Hierarchy: Built to Scale Down From 96 GB to Consumer & Desktop GPUs
+- **The Industry Pain Point**: Most high-performance inference stacks hardcode 80 GB datacenter residency assumptions and either crash or collapse to unusable CPU swap speeds on 12–24 GB consumer cards.
+- **First-Principles Solution**: Xihe cleanly decouples **compute scheduling, weight residency, request activation arenas, and asynchronous staged streaming** into a hardware-adaptive hierarchy — full 5-stage residency on 96 GB workstation cards, tight zero-copy pipelining on 32 GB RTX 5090s, and a unified expansion path down to **RTX 4090 / 4080 / 3090 / 4060 / 3060** for both our upcoming **global idle-GPU compute network** and **one-click Xihe Personal Desktop Edition**.
+
+> **Why This Moat Cannot Be Easily Cloned**
+> Real defensibility never rests on a single isolated paper trick — it comes from the tight end-to-end systems coupling of all six layers across **265,000+ lines of clean-room C++20/CUDA**, a **`1.06 : 1` automated test ratio**, and **70+ formally falsified real-silicon experiments**.
 
 ---
 
