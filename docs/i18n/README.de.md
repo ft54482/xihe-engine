@@ -29,9 +29,28 @@
 
 ---
 
-> **Xihe (羲和)** ist eine von **[9hao Orange / OrangePro (9号橙子)](https://v.nat6.net)** von Grund auf selbst entwickelte **native multimodale Audio-Video-Diffusions-Inferenz-Engine in reinem C++20 / CUDA**.
+> **Xihe (羲和)** — benannt nach dem solaren Wagenlenker aus dem *Shan Hai Jing* (*Klassiker der Berge und Meere*), der Licht und Zeit regiert (*Drive the Sun. Weave Light & Time.*) — ist eine von **[9hao Orange / OrangePro (9号橙子)](https://v.nat6.net)** mit strenger schichtweiser Parität von Grund auf neu geschriebene **bare-metal C++20 / CUDA native multimodale Audio-Video-Inferenz-Engine**.
 >
-> **Dieses Repository ist eine öffentliche Präsentationsseite für technische Leistungsfähigkeit und geschäftlichen Wert (der Kernquellcode der Engine wird nicht veröffentlicht).** Wir möchten **elastischen GPU-Plattformen, kommerziellen KI-API-Anbietern, unternehmensinternen Technikteams und Kreativstudios** weltweit klar zeigen, wie ein generationeller Durchbruch im System-Engineering das **Unit-Economics-Modell, die Geschäftsform und die neue Profitabilitätskurve** der KI-Videoinferenz grundlegend neu definiert.
+> **Was Xihe sofort von jedem Framework-Wrapper unterscheidet**:
+> - **265,000+ Zeilen selbst entwickelter C++20 / CUDA** — darunter **75,000+ Zeilen vollständig neu geschriebene native GPU-Kernel-Bibliothek** und **137,000+ Zeilen automatisierte Tests sowie schichtweise Paritätsprüfungen** (Test-zu-Quellcode-Verhältnis `1.06 : 1`) — mit **null Python, null PyTorch, null Open-Source-ML-Frameworks und null Laufzeit-JIT**;
+> - **Systemweite Durchbrüche**: **4.5× schnellerer elastischer Kaltstart (`~90 s → ~20 s`)**, **Host-RAM um `95%–97%` reduziert (bis auf `~1.2 GB`)** und **drastisch gesenkte Hardware-Hürden** (15s 768p Audio-Video-Generierung auf einer einzelnen 32-GB-Consumer-GPU, mit Ausbau zu RTX 4090 / 4080 / 3090 / 4060 / 3060) — was **aggressives elastisches Abschalten** und **mehrstufige API-Profitabilität** ermöglicht;
+> - **Marktausrichtung (To B tiefe Kommerzialisierung + C-End-/Entwickler-API)**: primär für **To-B-Engine-Lizenzierung, Integration in elastische Plattformen und maßgeschneiderte Unternehmensanpassungen** ausgelegt, während **Entwickler und Endnutzer** über **[9hao Orange (v.nat6.net)](https://v.nat6.net)** hochwertige APIs sowie das künftige Ein-Klick-Desktop-Ökosystem erhalten (*öffentliche Leistungsschau — der Kernquellcode ist proprietär und wird hier nicht veröffentlicht*).
+
+---
+
+## Grundlegender Unterschied: Xihes Bare-Metal-Neuaufbau der gesamten Engine vs. marktübliche Optimierungs-Stacks
+
+Die meisten AI-Video-Optimierungslösungen am Markt bleiben **Oberflächen-Patches auf Python + PyTorch / Open-Source-Node-Frameworks** — seien es Standard-Quantisierungsskripte, Fast-Sampling-LoRAs oder Nachbearbeitungs- und Effekt-Overlays. Da sie das zugrunde liegende Ausführungssubstrat nicht anfassen, leiden sie weiterhin unter **langsamen Kaltstarts, massiver Host-RAM-Aufblähung, Abhängigkeit von Enterprise-GPUs und Qualitätsverlust durch Kompression**.
+
+**Xihe geht einen grundlegend anderen Systemweg: Der gesamte Stack wird von Storage-I/O und Speicherarenen bis zu nativen GPU-Kernel-Bibliotheken neu geschrieben und schichtweise gegen hochpräzise Referenzen verifiziert:**
+
+| Dimension | Marktübliche Oberflächen-Optimierungen (Quant-Skripte / Fast-LoRAs / Framework-Wrapper) | Xihes Bare-Metal-Neuaufbau der gesamten Engine |
+|---|---|---|
+| **Architektur-Tiefe** | Oberflächen-Plugins auf Python / PyTorch / Open-Source-Graph-Frameworks (Standard-Kompression, LoRA-Beschleunigungen, Effekt-Overlays) | **265,000+ Zeilen selbst entwickelter C++20/CUDA** (**75,000+ Zeilen eigene GPU-Kernel-Bibliothek**), Python und Drittanbieter-ML-Frameworks vollständig eliminiert |
+| **Elastischer Start und Leerlaufkosten** | 90s–180s+ Kaltstarts plus Laufzeit-JIT-Kompilierungsstaus; Plattformen wagen in Schwachlastzeiten kein Abschalten | **`~20 s` Kaltstart (`4.5×` schneller) + null JIT**, sofortige Bereitschaft im Sekundentakt und **aggressives elastisches Abschalten** |
+| **Hardware- und Host-RAM-Untergrenze** | Gebunden an High-RAM-Enterprise-Server (`25–32 GB` Host-RAM/GPU) und knappe Datacenter-Karten mit 80–96 GB | **Host-RAM um `95%–97%` reduziert (`~1.2 GB`)**; eine einzelne 32-GB-GPU stabil für 15s Audio-Video-Generierung, mit Ausbau zu **4090/4080/3090/4060/3060** |
+| **Treue und Konsistenz** | LoRA-Abkürzungen und grobe Kompression verzerren die nativen Modellverteilungen (Wachs-Effekt, gebrochene Bewegung, A/V-Drift) | **Schichtweise numerische Parität + 70+ echte Silizium-Falsifikationen + 4-stufige Qualitätsschleuse mit Vetorecht**, 100% knotenübergreifende Determinismus |
+| **To-B-Geschäftsmodell-Decke** | Identische Kostenkurven erzwingen Preiskämpfe mit dünnen Margen | Ermöglicht **To-B-Kommerzialisierung**, **mehrstufige API-Preismatrizen** und ein **globales elastisches Angebotsnetzwerk für Leerlauf-GPUs** |
 
 ---
 
@@ -109,20 +128,74 @@ flowchart LR
 
 ---
 
-## 4. Designphilosophie und Durchbrüche aus ersten Prinzipien (Architekturüberblick)
+## 4. Tiefgehende Architektur und sechs Durchbrüche aus ersten Prinzipien (Trade-Secret-sicher)
 
-> Zum Schutz des Kern-IP und der Wettbewerbsvorteile unserer Geschäftspartner veröffentlicht dieses Repository nur übergeordnete Designprinzipien und Systemmethodik — ohne konkreten Operator-Quellcode, Quantisierungsrezepte, Scheduling-Schwellenwerte oder Details der Gewichtsverteilung offenzulegen.
+> **Für Systemarchitekten und Infrastruktur-Verantwortliche**: Zum Schutz des Kern-IP und der Wettbewerbsvorteile unserer Geschäftspartner beschreibt dieser Abschnitt ausschließlich die **physikalische Bottleneck-Analyse, mathematischen First-Principles und Systemarchitektur-Ideen**, die den Generationensprung von Xihe tragen — ohne interne CUDA-Kernels, Quantisierungsrezepte, Scheduling-Parameter oder Binärlayouts offenzulegen.
 
-1. **Vollständig frameworkfreier Bare-Metal-Ausführungsstack**
-   - Python-Interpreter, generische Tensor-Frameworks und Dynamic-Graph-Overhead entfallen. In reinem C++20 / CUDA entsteht ein einziger nativer Prozess von der multimodalen Kodierung über gemeinsame Diffusion und 3D-Kausaldekodierung bis zum Audio-Video-Muxing. Alle Kernoperatoren werden auf nativen Maschinencode der Zielarchitektur vorkompiliert, was Kaltstart-JIT-Schwankungen und unkontrollierbare VRAM-Fragmentierung beseitigt.
-2. **Verteilungs-Neudesign für Low-Bit-Hardware-Tensor-Cores und Präzisionsisolierung sensibler Pfade**
-   - Ausgehend von den ersten Prinzipien von Aktivierungsverteilung und dynamischem Zahlenbereich werden hochredundante Rechenblöcke hardwarefreundlich in Low-Bit rekonstruiert, während hochsensible Teilsysteme, die Hörfidelität und Detailtreue bestimmen, streng hochpräzise isoliert und geschützt werden. So beherrscht die Engine multimodale Langsequenz-Inferenz der 33B-Klasse stabil in 32 GB VRAM, ohne Bild- oder Klangqualität gegen schöne Zahlen zu opfern.
-3. **Struktur-bewusste räumlich-zeitliche Sparsity und Lifecycle-Orchestrierung des VRAM über Stufen hinweg**
-   - Die langen Videosequenzen eigene räumlich-zeitliche Lokalkorrelation wird mit nativem On-Chip-Speicher und Datenfluss-Orchestrierung kombiniert, um den Speicherzugriffsdruck der Attention auf ein Minimum zu drücken. Je nach VRAM-Klasse schaltet die Engine automatisch zwischen zwei Modi um — „vollständige VRAM-Residenz“ und „stufenweises Zero-Copy-Pipelining“ —, um sowohl den Durchsatz der 96-GB-Flagship-Karte auszureizen als auch 32 GB und künftige Hardware mit weniger VRAM sicher zu tragen.
-4. **Trajektorien-bewusstes bimodales elastisches Routing pro Anfrage**
-   - Ohne erzwungenes Retraining, das die ursprüngliche Verteilung zerstört, trennt eine einzige Engine mit denselben Gewichten den Vollpräzisions- und den Beschleunigungs-Pfad pro Anfrage mit null Umschaltaufwand. Hochwertige VIP-Aufträge bleiben stets auf der exakten Baseline fixiert, während hochparalleler Normalverkehr zusätzliche ~30% Durchsatzreserve freisetzt.
-5. **Direktes Laden und Speicheroptimierung für Cloud-Speicher und elastisches Computing**
-   - Die Einzelthread-Pagefault-Blockade und physische Speicherverweildauer herkömmlicher Memory-Mappings auf Cloud-Netzwerkdateisystemen werden umgangen. Durch parallele Direktladung mit kontrollierbarer Bandbreite und sofortige Freigabe des Host-Speichers nach dem Hochladen der Gewichte auf die GPU werden die beiden Serverless-Krankheiten „langsamer Kaltstart“ und „überlaufender Host-Speicher“ zugleich gelöst.
+```mermaid
+flowchart TB
+    subgraph CORE["Xihe Native Engine · Sechs First-Principles-Säulen (265K+ LOC reines C++20/CUDA)"]
+        P1["1. Bare-Metal Deterministische Arena<br/>Kein Framework · Kein PTX JIT · Keine Fragmentierung"]
+        P2["2. Outlier-Reshaping Low-Bit + Präzisions-Redlines<br/>Orthogonales Balancing · Schutz sensibler Pfade · Entkoppeltes Sideband"]
+        P3["3. Roofline-getriebene räumlich-zeitliche Sparsity<br/>On-Chip-Pipeline · Kein Register-Spill · ~600 TOP/s"]
+        P4["4. Trajektorienbewusste Dual-Mode-Engine<br/>Einzelne Gewichte ohne VRAM-Aufschlag · VIP-Isolation pro Anfrage"]
+        P5["5. Speicherbewusster direkter Kaltstart<br/>Parallele Direktladung + sofortige Host-RAM-Rückgewinnung"]
+        P6["6. Entkoppelte Multi-Tier-VRAM-Hierarchie<br/>96GB resident → 32GB pipelined → 24/16/12GB Roadmap"]
+    end
+
+    subgraph BIZ["Drei kumulierte kommerzielle Flywheels"]
+        B1["4.5× schnellerer Kaltstart (~20s) + aggressives elastisches Abschalten<br/>Nahezu null Leerlauf-GPU-Kosten"]
+        B2["Host-RAM −95% bis −97% (~1.2GB)<br/>Eliminiert teure High-RAM-Server"]
+        B3["Mehrstufige API-Preise + globales Leerlauf-GPU-Netzwerk<br/>VIP-Flagship · Elastisches Volumen mit hoher Marge · Ein-Klick-Desktop"]
+    end
+
+    P1 & P5 --> B1
+    P1 & P5 & P6 --> B2
+    P2 & P3 & P4 & P6 --> B3
+```
+
+### 1. Deterministische Bare-Metal-Ausführung: Graph-Bubbles, JIT-Kaltstartzucken und Fragmentierungs-OOM in einem Schritt beseitigen
+- **Der versteckte Branchenschmerz**: In einer multimodalen Pipeline der 33B-Klasse (multimodale Kodierung → gemeinsamer Diffusions-Backbone → 3D-kausale Videodekodierung → Audiodekodierung → Upscaling) leiden typische Python/PyTorch-Dynamic-Graph-Runtimes unter drei schwer zu behebenden Effizienzsteuern: Host-Launch-Bubbles durch feingranulare Operationen, Allokator-Fragmentierung durch heterogene Stage-Footprints („4–6 GB frei, aber trotzdem OOM“) sowie unvorhersehbare Laufzeit-JIT-Kompilierstopps auf frisch gestarteten Serverless-Knoten.
+- **Lösung aus ersten Prinzipien**: Xihe verlässt Python und externe Deep-Learning-Frameworks ab der ersten Codezeile vollständig und baut mit reinem C++20 / CUDA eine Single-Process-Bare-Metal-Ausführungsschleife:
+  - **Statisch begrenzte deterministische VRAM-Leases (Deterministic Arena Admission)**: Bevor eine Anfrage tatsächlich in die Berechnung eintritt, wird der VRAM-Spitzenbedarf der gesamten Kette anhand von Zielauflösung und Framelänge statisch bilanziert und mit Partitionswiederverwendung geplant, was Fragmentierungs-OOM auf Datenstrukturebene ausrottet;
+  - **Kein Laufzeit-PTX-JIT und kein lokaler Stack-Overflow**: Alle Kernoperatoren werden für die Ziel-GPU-Mikroarchitektur zu nativem Maschinencode vorkompiliert, was JIT-Störspitzen beim elastischen Hochfahren und unkontrollierbares Register-Spill ausschließt.
+- **Belegtes Ergebnis**: Auf einer 32-GB-Consumer-GPU bleibt der VRAM-Spitzenwert stabil bei **`≤ 26.8 GB`** und deckt die 15-Sekunden-Audio-Video-Generierung in voller Auflösung ab; 96-GB-Workstation-Karten schalten automatisch auf vollständige 5-Stage-Residenz und senken den PCIe-Verkehr Host↔GPU pro Anfrage auf einige hundert KB.
+
+### 2. Aktivierungs-Verteilungs-Reshaping und „heterogene Präzisions-Redlines“: Physik und Mathematik gegen den Low-Bit-Fluch
+- **Der versteckte Branchenschmerz**: Grobe Low-Bit-Quantisierung scheitert bei multimodalen Diffusionsmodellen leicht — plastisch glatte Oberflächen, einbrechende Hochfrequenzdetails und hörbares Clipping oder metallische Verzerrungen in der nativen Audiospur. Beim Fine-Tuning für Low-Step-Beschleunigung wiederum werden Low-Step-Adapter oft statisch in den Low-Bit-Backbone gemerged, wobei Bilddetails aus unerklärlichen Gründen massiv verloren gehen.
+- **Physikalische und mathematische Ursachen**:
+  1. In hochdimensionalen gemeinsamen Vision-Text-Audio-Netzen existieren ausgeprägte **schwereschwänzige Ausreißer-Aktivierungskanäle (Heavy-Tailed Outlier Kurtosis)**; direkte Quantisierung lässt wenige extreme Amplituden das gesamte Quantisierungsraster aufspannen und entzieht allen übrigen Kanälen effektive Bits;
+  2. **Die Fehlerverstärkungsfaktoren zwischen Modalitäten unterscheiden sich um Größenordnungen**: kontinuierliche Audiowellenformen reagieren bei der Zeitbereichsdekodierung äußerst empfindlich auf Quantisierungs-Grundrauschen und dürfen nicht denselben Präzisionsstandard wie hochredundante visuelle Linearschichten erhalten;
+  3. **Die Signal-Rausch-Falle beim Low-Step-Fine-Tuning**: Liegt die effektive Gewichtsnorm des Fine-Tuning-Deltas deutlich unter der statischen Low-Bit-Quantisierungsschrittweite, lässt Offline-Static-Fusion die gelernte Update-Richtung systematisch im Quantisierungsrauschen versinken.
+- **Lösung aus ersten Prinzipien**: Vor dem Eintritt in die Low-Bit-Tensor-Core-Berechnung **formen mathematische orthogonale Transformationen die Aktivierungsenergieverteilung um**, glätten extreme Kanal-Ausreißer und maximieren die effektive Informationentropie. Gleichzeitig werden auf der gesamten Kette unüberwindbare **heterogene Präzisionsschutz-Redlines** errichtet (hochsensible Teilsysteme wie die akustische Rekonstruktion bleiben strikt hochpräzise isoliert), und die Low-Step-Roadmap hält **hochgenaue Low-Rank-Sidebands getrennt vom Low-Bit-Backbone und parallel betrieben**, um Quantisierungsrauschen an der Wurzel zu blockieren.
+
+### 3. Vom Blackwell-Roofline rückwärts entworfene räumlich-zeitliche Sparsity-Kernels: gegen die „Papier-FLOPs-Illusion“
+- **Der versteckte Branchenschmerz**: 15-Sekunden-Hochauflösungs-Audio-Video-Sequenzen erreichen Zehntausende bis Hunderttausende Tokens, bei denen quadratische dichte Attention den Durchsatz blockiert. Viele akademische oder Open-Source-Sparsity-Verfahren reduzieren jedoch nur theoretische FLOPs und laufen auf echter GPU durch unregelmäßige Speicherzugriffe, zusätzliche CTA-Synchronisationsbarrieren und lokales Register-Spill sogar *langsamer*.
+- **Physikalische Ursache**: Die reale Leistungsgrenze modernen Siliziums wird gemeinsam durch **On-Chip-SRAM-Bandbreite, Register-File-Residenz und die Überlappung von asynchronen Speicherzugriffen mit Tensor-Core-Berechnung** bestimmt — nicht durch die theoretische Zahl an Multiplizier-Akkumulier-Operationen.
+- **Lösung aus ersten Prinzipien**: Rückwärts aus dem physikalischen Limit des **NVIDIA Blackwell Roofline** heraus gearbeitet, nutzt der native CUDA-Sparsity-Attention-Kernel von Xihe die 3D-räumlich-zeitliche Lokalität von Video für hardware-aligned Block-Sparsity, überlappt Quantisierungstransformation, Block-Statistik-Wiederverwendung und asynchrones Prefetching in einer einzigen On-Chip-Pipeline und fordert von jedem Produktionskernel strikt **null lokales Register-Stack-Spill (`0 local spill`)**.
+- **Belegtes Ergebnis**: Der native Sparsity-Attention-Kernel erreicht auf echtem Silizium stabil **`~600 TOP/s`** effektiven Durchsatz (**`>2.5×`** gegenüber Standard-BF16) und treibt die Kern-Generierungszeit 15-Sekunden-Multi-Referenz-Lasten gegenüber der frühen Baseline um **`4.26×`** voran.
+
+### 4. Trajektorienbewusste Dual-Mode-Elastic-Engine pro Anfrage: „VIP mit hohem Ticket“ und „hohes Volumen mit hoher Marge“ auf einer GPU und einem Gewichtssatz
+- **Der versteckte Branchenschmerz**: API-Plattformen stecken im Zwiespalt. Reine Hochpräzisions-Vollschritte lassen die Marge im Regelverkehr zu dünn; pauschale aggressive Schritt-Auslassungen scheitern häufig bei komplexen Handbewegungen, feiner physikalischer Interaktion oder anspruchsvollen VIP-Kunden. Zwei Modellreihen oder getrennte Flotten verdoppeln VRAM und Speicher und fragmentieren das Scheduling.
+- **Physikalische Ursache**: Die Krümmung von Diffusions-Denoising-ODE-/Flow-Matching-Trajektorien ist über die Zeitschritte nicht gleichmäßig: Frühe semantische Festlegung und hochfrequente Bewegungswechsel tragen steile Krümmung, die nicht blind übersprungen werden darf, während mittlere und späte Abschnitte eine stark vorhersagbare dynamische Kontinuität zeigen.
+- **Lösung aus ersten Prinzipien**: Unter **einem Prozess, einer einzigen residenten Gewichtskopie, null zusätzlichem VRAM und null zusätzlichem Speicher** baut Xihe ein **strikt pro Anfrage hart isoliertes Dual-Mode-Scheduling**: Die VIP-Flagship-Lane bleibt bedingungslos auf 100% exakten Vollschritt-Pfad fixiert (bytegenau 0 Drift auch bei verschränktem Verkehr), während hochparalleler Standardverkehr dynamisch trajektorienbewusste adaptive Wiederverwendung mit automatischem Guardrail-Fallback in komplexen Szenen nutzt.
+- **Belegtes Ergebnis**: **`27%–31%`** schneller bei elastischen Standardlasten ohne Retraining und ohne zusätzliches VRAM oder Storage — dieselbe GPU bedient damit gleichzeitig kommerzielle Aufträge zweier Preistiers.
+
+### 5. Speichertopologie-adaptiver direkter Kaltstart + sofortige Host-RAM-Rückgewinnung nach dem Upload: die „letzte Meile“ zum aggressiven elastischen Abschalten in Serverless
+- **Der versteckte Branchenschmerz**: Mehrere Dutzend GB große Modelle auf elastischen Cloud-Knoten über klassische OS-Memory-mapped-E/A zu laden, löst Single-Thread-Pagefault-Staus mit 90-Sekunden-plus-Kaltstarts aus und hält zudem die gesamte Modelldatei dauerhaft im physischen Host-RAM (25–32 GB Aufblähung pro GPU). Damit ist „On-Demand-Start, Leerlauf-Abschaltung“ wirtschaftlich nicht tragfähig.
+- **Physikalische Ursache**: Verteilte Cloud-Netzwerkdateisysteme und lokale Container-Block-Devices zeigen entgegengesetzte Parallelitätsprofile: Erstere benötigen kontrolliert parallele große sequenzielle Direktlesevorgänge zur Sättigung der aggregierten Bandbreite, Letztere drosseln unter naiv massiv-parallelen Direktströmen. Zudem haben die nach dem GPU-Upload im Host verbliebenen physischen Page-Cache-Seiten keinerlei Nutzen für die anschließende reine GPU-Inferenz.
+- **Lösung aus ersten Prinzipien**: Der eigenentwickelte **speichertopologie-adaptive parallele Direkt-Gewichtslader** und die **sofortige Host-Speicherrückgewinnung nach dem Upload** wählen je nach zugrunde liegendem Medium und Single-/Multi-GPU-Topologie automatisch die optimale Direkt- oder Hot-Cache-Kooperationsstrategie, halten ein streng niedriges begrenztes Host-Pufferlimit ein und geben physischen Host-RAM zurück, sobald die Gewichte im VRAM gelandet sind.
+- **Belegtes Ergebnis**: Der vollständige Kaltstart über verteilten Cloud-Speicher fällt von **`~90 s` auf `~20 s` (`4.5×` schneller)**, Container-Block-Speicher mit einer Karte wird **`2.05×`** schneller, und der residente Host-RAM sinkt von **`25–32 GB` auf `~1.0–1.2 GB` (`−95%` bis `−97%`)** — kommerzielle Plattformen können aggressives elastisches Abschalten wirklich wagen und zahlen nicht mehr für High-RAM-Hosts und Leerlauf-GPUs.
+
+### 6. Entkoppelte Multi-Tier-VRAM-Hierarchie: Fundament für „Low-VRAM-Consumer-Karten + globales Leerlauf-GPU-Netzwerk + Xihe Personal Desktop Edition“
+- **Der versteckte Branchenschmerz**: Die meisten Hochleistungs-Inferenzoptimierungen hardcodieren statische Residenzlogik für 80-GB-Datacenter-Karten und werden auf 24 GB / 16 GB / 12 GB Consumer-GPUs schlicht unbrauchbar — der enorme globale Bestand an vorhandenen GPUs kann die kommerzielle Videoinferenz-Versorgung nicht speisen.
+- **Lösung aus ersten Prinzipien**: Xihe entkoppelt bereits auf oberster Abstraktionsebene **Berechnungs-Pipeline, Gewichts-Residenzstrategie, anfragebezogene Aktivierungs-Scratchflächen und stufenübergreifende Streaming-Transfers** zu einer hardwareabhängig dynamisch orchestrierbaren VRAM-Hierarchie-Engine:
+  - **96-GB-Workstation-Karte**: vollständige VRAM-Residenz aller Stufen, extrem latenzarmer Flagship-Durchsatz;
+  - **32-GB-Consumer-Hauptkarte (RTX 5090)**: stufenweises Zero-Copy + asynchrones Streaming mit Doppelpuffer, stabile 15-Sekunden-Audio-Video-Generierung in voller Auflösung;
+  - **Stufenweise Ausbau-Roadmap (RTX 4090 → 4080 / 3090 / 4060 / 3060)**: Auf derselben nativen Engine werden Low-VRAM-Hierarchie-Residenz und Streaming-Scheduling kontinuierlich geschärft — für mehrstufige Volkspreis-Bänder der API-Plattformen und direkt als Fundament für das künftige **globale elastische Leerlauf-GPU-Netzwerk** sowie die **Ein-Klick-Xihe-Personal-Desktop-Edition**.
+
+> **Warum lässt sich dieser technologische Vorsprung nicht einfach kopieren?**
+> Echte Verteidigungsfähigkeit ruht nie auf einem isolierten Open-Source-Trick — sie entsteht aus der engen Kopplung aller sechs Cross-Stack-Optimierungsschichten (Storage-I/O × Host-RAM × deterministische VRAM-Zuteilung × Outlier-Reshaping-Low-Bit × nativer Blackwell-Roofline-Kernel × trajektorienbasiertes Dual-Mode-Routing) unter **265,000+ Zeilen reinem C++20/CUDA-Code**, einer **`1.06 : 1` Testdichte** und **70+ auf echtem Silizium formal falsifizierten Experimenten** als geschlossenem Engineering-Kreislauf.
 
 ---
 

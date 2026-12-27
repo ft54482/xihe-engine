@@ -29,9 +29,28 @@
 
 ---
 
-> **Xihe (羲和)** es un **motor de inferencia de difusión multimodal nativo de audio y video, en C++20 / CUDA puro**, desarrollado desde cero por **[9hao Orange / OrangePro (9号橙子)](https://v.nat6.net)**.
+> **Xihe (羲和)** — bautizado en honor al auriga solar del *Shan Hai Jing* (*Clásico de las Montañas y los Mares*), que rige la luz y el tiempo (*Drive the Sun. Weave Light & Time.*) — es un **motor de inferencia multimodal nativo audio-video en C++20 / CUDA bare-metal** reescrito desde cero con una rigurosa paridad capa por capa por **[9hao Orange / OrangePro (9号橙子)](https://v.nat6.net)**.
 >
-> **Este repositorio es una vitrina pública de capacidades técnicas y valor comercial (el código fuente del núcleo no se publica).** Nuestro objetivo es mostrar a **plataformas de GPU elástica, proveedores de API de IA, equipos de ingeniería empresariales y estudios creativos** de todo el mundo cómo un avance generacional en ingeniería de sistemas de bajo nivel redefine por completo el **modelo de economía unitaria, el modelo de negocio y la nueva curva de rentabilidad** de la inferencia de video con IA.
+> **Lo que distingue de inmediato a Xihe de cualquier envoltorio de framework**:
+> - **265,000+ líneas de C++20 / CUDA de desarrollo propio** — incluidas **75,000+ líneas de kernels GPU nativos reescritos por completo** y **137,000+ líneas de suites de verificación automatizadas y de paridad capa por capa** (relación pruebas/código `1.06 : 1`) — con **cero Python, cero PyTorch, cero frameworks ML de código abierto y cero JIT en tiempo de ejecución**;
+> - **Avances a nivel de sistema**: **arranque en frío elástico 4.5× más rápido (`~90 s → ~20 s`)**, **RAM del host reducida entre `95%–97%` (hasta `~1.2 GB`)** y **barreras de hardware drásticamente más bajas** (generación conjunta audio-video 15s 768p en una sola GPU de consumo de 32 GB, ampliándose a RTX 4090 / 4080 / 3090 / 4060 / 3060), habilitando **apagado elástico agresivo** y **rentabilidad API multinivel**;
+> - **Enfoque de mercado (To B con comercialización profunda + API para desarrolladores y usuarios finales)**: diseñado para **licencias comerciales de motor, integración en plataformas elásticas y personalización empresarial a medida**, mientras atiende a **desarrolladores y usuarios finales** con API de alto valor a través de **[9hao Orange (v.nat6.net)](https://v.nat6.net)** y nuestro próximo ecosistema de escritorio personal en un clic (*vitrina pública de capacidades: el código fuente del núcleo es propietario y no se publica aquí*).
+
+---
+
+## Diferencia fundamental: reconstrucción bare-metal de pila completa de Xihe frente a las pilas de optimización convencionales
+
+La mayoría de las soluciones de optimización de video con IA del mercado siguen siendo **parches superficiales sobre Python + PyTorch / frameworks de nodos de código abierto**: scripts de cuantización genéricos, LoRAs de muestreo rápido o capas de posprocesado y efectos. Como no tocan el sustrato de ejecución, siguen sufriendo **arranques en frío lentos, hinchazón masiva de la RAM del host, dependencia de GPU empresariales y degradación de calidad bajo compresión**.
+
+**Xihe sigue una ruta de sistemas radicalmente distinta: reescribe toda la pila desde las E/S de almacenamiento y las arenas de memoria hasta las bibliotecas nativas de kernels GPU, con verificación capa por capa frente a referencias de alta precisión:**
+
+| Dimensión | Optimizaciones superficiales convencionales (scripts de cuantización / LoRAs rápidos / envoltorios de framework) | Reconstrucción bare-metal de pila completa de Xihe |
+|---|---|---|
+| **Profundidad arquitectónica** | Complementos superficiales sobre Python / PyTorch / frameworks de grafos de código abierto (compresión genérica, aceleraciones LoRA, capas de efectos) | **265,000+ líneas de C++20/CUDA de desarrollo propio** (**biblioteca de kernels GPU personalizada de 75,000+ líneas**), eliminando por completo Python y frameworks ML de terceros |
+| **Arranque elástico y gasto en espera** | Arranques en frío de 90s–180s+ con paradas de compilación JIT en ejecución; las plataformas no se atreven a apagar en horas valle | **Arranque en frío de `~20 s` (`4.5×` más rápido) + cero JIT**, con atención inmediata en segundos y **apagado elástico agresivo** |
+| **Hardware y suelo de RAM del host** | Atado a servidores empresariales de gran memoria (`25–32 GB` de RAM del host/GPU) y tarjetas de centro de datos de 80–96 GB escasas | **RAM del host reducida `95%–97%` (`~1.2 GB`)**; una sola GPU de 32 GB ejecuta audio-video conjunto de 15s con estabilidad, descendiendo hacia **4090/4080/3090/4060/3060** |
+| **Fidelidad y consistencia** | Los atajos con LoRA y la compresión tosca distorsionan las distribuciones nativas del modelo (piel plastificada, movimiento roto, deriva audio-video) | **Paridad numérica capa por capa + 70+ falsificaciones en silicio real + puerta de calidad con veto de 4 capas**, determinismo 100% entre nodos |
+| **Techo del modelo de negocio To B** | Curvas de coste idénticas fuerzan guerras de precios con márgenes finos | Habilita **personalización comercial To B**, **matrices de precios API multinivel** y una **red global de suministro elástico con GPU ociosas** |
 
 ---
 
@@ -109,20 +128,74 @@ flowchart LR
 
 ---
 
-## 4. Filosofía de diseño y avances desde los primeros principios (resumen de arquitectura)
+## 4. Arquitectura profunda y seis avances desde los primeros principios (a prueba de secretos comerciales)
 
-> Para proteger la propiedad intelectual central y la ventaja competitiva de nuestros socios comerciales, este repositorio solo publica ideas de diseño de alto nivel y metodología de sistemas, sin revelar código fuente de operadores concretos, recetas de cuantización, umbrales de programación ni detalles de distribución de pesos.
+> **Para arquitectos de sistemas y líderes de infraestructura**: para proteger la propiedad intelectual central y la ventaja competitiva de nuestros socios comerciales, esta sección presenta únicamente el **análisis de cuellos de botella físicos, los principios matemáticos de primer orden y las ideas de arquitectura de sistemas** que impulsan el salto generacional de Xihe, sin exponer los kernels CUDA internos, las recetas de cuantización, los parámetros de planificación ni el diseño binario.
 
-1. **Pila de ejecución bare-metal totalmente libre de frameworks**
-   - Se descartan el intérprete de Python, los frameworks tensoriales genéricos y la sobrecarga de grafos dinámicos; se construye en C++20 / CUDA puro un bucle nativo de un solo proceso que abarca desde la codificación multimodal y la difusión conjunta hasta la decodificación causal 3D y el empaquetado de audio y video. Todos los operadores centrales se precompilan a código máquina nativo de la arquitectura objetivo, eliminando las fluctuaciones de JIT en arranque en frío y la fragmentación incontrolable de VRAM.
-2. **Rediseño de distribuciones para Tensor Cores de bajo bit y aislamiento de precisión en rutas sensibles**
-   - Partiendo de los primeros principios de la distribución de activaciones y el rango dinámico numérico, los bloques de cálculo altamente redundantes se reconstruyen en bajo bit de forma amigable para el hardware, mientras que los subsistemas altamente sensibles que determinan la fidelidad auditiva y la restauración de detalles reciben un aislamiento estricto de alta precisión. Así se maneja con estabilidad inferencia multimodal de secuencias largas de nivel 33B dentro de 32 GB de VRAM, sin sacrificar calidad visual ni sonora a cambio de cifras atractivas.
-3. **Cómputo disperso espacio-temporal consciente de la estructura y orquestación del ciclo de vida de la VRAM entre etapas**
-   - Se explota la correlación local espacio-temporal propia de las secuencias de video largas y se combina con memoria en chip nativa y orquestación de flujos de datos para reducir al máximo la presión de acceso a memoria de la atención. Además, según el nivel de VRAM se alterna automáticamente entre dos modos —«residencia total en VRAM» y «flujo zero-copy por etapas»—, aprovechando al máximo el rendimiento de la GPU insignia de 96 GB y protegiendo la expansión a hardware de 32 GB o menos.
-4. **Enrutamiento elástico bimodal por solicitud consciente de la trayectoria**
-   - Sin reentrenamiento forzado que rompa la distribución original, un único motor y los mismos pesos permiten separar con coste de conmutación cero el canal de precisión completa y el canal acelerado a nivel de solicitud. Los pedidos VIP de alto valor quedan siempre fijados a la línea base exacta, mientras que el tráfico habitual de alta concurrencia libera un **~30%** adicional de capacidad de procesamiento.
-5. **Carga directa y adelgazamiento de memoria para almacenamiento en la nube y cómputo elástico**
-   - Se evitan el bloqueo de fallos de página monohilo y la retención de memoria física del mapeo de memoria tradicional en sistemas de archivos de red en la nube. Mediante carga directa paralela con ancho de banda controlable y liberación inmediata de la memoria del host tras subir los pesos a la GPU, se resuelven a la vez los dos males endémicos de Serverless: «arranque en frío lento» y «memoria del host desbordada».
+```mermaid
+flowchart TB
+    subgraph CORE["Motor nativo Xihe · Seis pilares de primeros principios (265K+ LOC C++20/CUDA puro)"]
+        P1["1. Arena determinista bare-metal<br/>Cero framework · Cero PTX JIT · Cero fragmentación"]
+        P2["2. Low-Bit con remodelado de distribución + líneas rojas de precisión<br/>Equilibrio ortogonal · Aislamiento de rutas sensibles · Banda lateral de alta precisión desacoplada"]
+        P3["3. Kernel disperso espacio-temporal guiado por Roofline<br/>Pipeline en chip · Cero desbordamiento de registros · ~600 TOP/s"]
+        P4["4. Motor bimodal consciente de la trayectoria<br/>Pesos únicos sin aumento de VRAM · Aislamiento VIP por solicitud"]
+        P5["5. Arranque en frío directo adaptado al almacenamiento<br/>Carga directa paralela + recuperación inmediata de RAM del host"]
+        P6["6. Jerarquía de memoria desacoplada por niveles<br/>96GB residente → 32GB en pipeline → 24/16/12GB en hoja de ruta"]
+    end
+
+    subgraph BIZ["Tres volantes comerciales compuestos"]
+        B1["Arranque en frío 4.5× más rápido (~20s) + apagado elástico agresivo<br/>Gasto de GPU ociosa casi nulo"]
+        B2["RAM del host −95% a −97% (~1.2GB)<br/>Elimina los costosos servidores de gran memoria"]
+        B3["Precios API por niveles + red global de GPU ociosas<br/>VIP insignia · Volumen elástico de alto margen · Escritorio en un clic"]
+    end
+
+    P1 & P5 --> B1
+    P1 & P5 & P6 --> B2
+    P2 & P3 & P4 & P6 --> B3
+```
+
+### 1. Ejecución determinista bare-metal: eliminar de raíz los burbujes del grafo dinámico, los picos JIT y el OOM por fragmentación
+- **El punto de dolor oculto del sector**: en una tubería multimodal de clase 33B (codificador multimodal → backbone de difusión conjunta → decodificador de video causal 3D → decodificador de audio → escalado), los grafos dinámicos típicos de Python/PyTorch sufren tres impuestos de eficiencia difíciles de erradicar: burbujes de lanzamiento en el host por operaciones de grano fino, fragmentación de la caché genérica causada por huellas heterogéneas por etapa («OOM con 4–6 GB libres»), y paradas imprevisibles de compilación JIT en tiempo de ejecución al arrancar nodos serverless.
+- **Solución desde los primeros principios**: Xihe se aparta por completo de Python y de los frameworks de deep learning externos desde la primera línea, construyendo un bucle de ejecución bare-metal de un solo proceso en C++20 / CUDA puro:
+  - **Concesión determinista de VRAM estáticamente acotada (Deterministic Arena Admission)**: antes de que la solicitud entre al cálculo, se contabiliza estáticamente el pico de VRAM de toda la cadena según la resolución y la duración de fotogramas, con reutilización por particiones que erradica el OOM por fragmentación desde la estructura de datos;
+  - **Cero PTX JIT en tiempo de ejecución y cero desbordamiento de pila**: todos los operadores centrales se precompilan a código máquina nativo para la microarquitectura GPU objetivo, eliminando las irregularidades de compilación al instante en arranques elásticos y el desbordamiento incontrolable de registros.
+- **Resultado probado**: en una GPU de consumo de 32 GB el pico de VRAM se mantiene estable en **`≤ 26.8 GB`** y cubre la generación audio-video de 15 segundos a plena resolución; en una tarjeta de estación de trabajo de 96 GB se activa automáticamente la residencia completa de las 5 etapas, reduciendo el tráfico PCIe host↔GPU por solicitud a cientos de KB.
+
+### 2. Remodelado de la distribución de activaciones y «líneas rojas de precisión heterogénea»: la física y las matemáticas contra la maldición de la baja precisión
+- **El punto de dolor oculto del sector**: la cuantización de baja precisión agresiva suele fracasar en modelos de difusión multimodales: aparecen superficies «plásticas», se derrumba el detalle de alta frecuencia e incluso surgen saturaciones y distorsiones metálicas en la pista de audio nativa. Y en el ajuste fino de pesos para acelerar pocos pasos, muchos equipos fusionan estáticamente adaptadores de pocos pasos en el backbone de baja precisión, con una pérdida inexplicable de detalle.
+- **Causa física y matemática**:
+  1. En las redes conjuntas de alto dimensionalidad visión-texto-audio existen **canales de activación con colas pesadas y curtosis extrema (Heavy-Tailed Outlier Kurtosis)**; cuantizar directamente hace que unos pocos valores extremos estiren toda la rejilla de cuantización y devoren los bits efectivos del resto de canales;
+  2. **El factor de amplificación del error entre modalidades difiere en varios órdenes de magnitud**: las formas de onda de audio continuas son extremadamente sensibles al ruido de base de cuantización durante la decodificación temporal y no pueden usar el mismo estándar de precisión que las capas lineales visuales de alta redundancia;
+  3. **La trampa de la relación señal-ruido en el ajuste fino de pocos pasos**: cuando la norma efectiva del delta de ajuste es mucho menor que el paso de cuantización estática de baja precisión, la fusión estática offline hace que la dirección de actualización aprendida quede sistemáticamente ahogada por el ruido de cuantización.
+- **Solución desde los primeros principios**: antes de entrar en el cálculo con Tensor Cores de baja precisión, **transformadas ortogonales matemáticas remodelan la distribución de energía de activación** para aplanar los valores extremos por canal y maximizar la entropía efectiva. Al mismo tiempo se establecen **líneas rojas de protección de precisión heterogénea** infranqueables en toda la cadena (los subsistemas sensibles como la reconstrucción auditiva quedan estrictamente aislados en alta precisión) y, en la hoja de ruta de pocos pasos, se mantiene la **banda lateral de alta fidelidad y bajo rango desacoplada del backbone de baja precisión y ejecutada en paralelo**, bloqueando de raíz la contaminación por ruido de cuantización.
+
+### 3. Kernel disperso espacio-temporal diseñado a contrapelo del Roofline de Blackwell: contra la ilusión de los «FLOPs en papel»
+- **El punto de dolor oculto del sector**: las secuencias conjuntas audio-video de 15 segundos en alta resolución alcanzan decenas de miles a cientos de miles de tokens, donde la atención densa cuadrática bloquea el rendimiento; sin embargo, muchos métodos dispersos académicos o de código abierto solo reducen los FLOPs teóricos y al pasar a una GPU real corren *más lentos* por accesos a memoria irregulares, barreras de sincronización extra entre bloques y desbordamiento de registros locales.
+- **Causa física**: el techo real del silicio moderno lo determinan conjuntamente el **ancho de banda de la SRAM en chip, la permanencia en el banco de registros y el solapamiento entre acceso asíncrono a memoria y cómputo en Tensor Cores**, no el número teórico de multiplicaciones-acumulaciones.
+- **Solución desde los primeros principios**: esculpido a partir del límite físico del **Roofline de NVIDIA Blackwell**, el kernel nativo CUDA de atención dispersa de Xihe aprovecha la correlación local espacio-temporal 3D del video para construir topologías de bloques dispersos alineadas con el hardware, solapando cuantización, reutilización estadística por bloques y prefetch asíncrono en un único pipeline en chip, con **cero desbordamiento de pila en registros locales (`0 local spill`)** como requisito estricto en cada kernel de producción.
+- **Resultado probado**: el kernel nativo de atención dispersa sostiene **`~600 TOP/s`** de rendimiento efectivo medido en silicio real (**`>2.5×`** frente a BF16 convencional), impulsando una mejora de **`4.26×`** en el tiempo de generación central de cargas de 15 segundos con múltiples referencias frente a la base inicial.
+
+### 4. Motor elástico bimodal por solicitud consciente de la trayectoria: «VIP de alto ticket» y «alto volumen de alto margen» en una sola GPU y un solo juego de pesos
+- **El punto de dolor oculto del sector**: las plataformas API quedan atrapadas entre dos extremos. Todo con alta precisión y pasos completos deja márgenes demasiado finos en el tráfico normal; todo con saltos agresivos de pasos falla con frecuencia en manos complejas, interacciones físicas finas o clientes VIP exigentes. Mantener dos conjuntos de modelos o dos flotas independientes duplica VRAM y almacenamiento y fragmenta la planificación.
+- **Causa física**: la curvatura de las trayectorias de ODE de eliminación de ruido / flow matching no se distribuye uniformemente en el tiempo: los primeros pasos de definición semántica y los giros de movimiento de alta frecuencia tienen curvatura muy pronunciada y no pueden omitirse, mientras los tramos medios y finales evolucionan con una continuidad dinámica altamente predecible.
+- **Solución desde los primeros principios**: bajo **un mismo proceso, una única copia residente de pesos, cero VRAM adicional y cero almacenamiento adicional**, Xihe construye una **arquitectura de planificación bimodal con aislamiento estricto por solicitud**: la línea insignia VIP queda fijada incondicionalmente al 100% del camino exacto de pasos completos (garantizando 0 deriva byte a byte incluso con tráfico intercalado) mientras el tráfico estándar de alta concurrencia activa dinámicamente la reutilización adaptativa consciente de la trayectoria y un retroceso automático ante escenas complejas.
+- **Resultado probado**: **`27%–31%` más rápido** en cargas estándar elásticas sin reentrenamiento y sin VRAM ni almacenamiento extra, permitiendo que la misma GPU sirva simultáneamente pedidos comerciales de dos grados de precio.
+
+### 5. Arranque en frío directo adaptado a la topología de almacenamiento + recuperación inmediata de RAM del host: la «última milla» del apagado elástico agresivo en Serverless
+- **El punto de dolor oculto del sector**: cargar modelos de decenas de GB en nodos elásticos de nube mediante E/S de memoria mapeada tradicional del sistema operativo provoca bloqueos de fallos de página monohilo con arranques en frío de 90+ segundos, y además mantiene el archivo completo del modelo en la memoria física del host (hinchazón de 25–32 GB por GPU), haciendo económicamente inviable el «arranque bajo demanda y apagado en horas muertas».
+- **Causa física**: los sistemas de archivos distribuidos en la nube y los dispositivos de bloque locales de contenedores tienen perfiles de concurrencia opuestos: los primeros requieren lecturas directas secuenciales de bloques grandes con concurrencia controlada para saturar el ancho de banda agregado, mientras los segundos caen en cuellos de botella con flujos directos masivamente concurrentes. Además, tras subir los pesos a la GPU, la caché de páginas físicas retenida en el host no aporta ningún valor a la inferencia posterior.
+- **Solución desde los primeros principios**: **cargador paralelo directo de pesos adaptado a la topología de almacenamiento** y **recuperación inmediata de memoria del host tras la subida**, ambos desarrollados internamente. Selecciona automáticamente la mejor estrategia de carga directa o de cooperación con caché caliente según el medio subyacente y la topología de una o varias GPU, mantiene un techo bajo y acotado de búfer en el host y devuelve la memoria física del host en cuanto los pesos aterrizan en la VRAM.
+- **Resultado probado**: el arranque en frío completo desde almacenamiento en la nube distribuido cae de **`~90 s` a `~20 s` (`4.5×` más rápido)**, el almacenamiento de bloques por contenedor de una tarjeta se acelera **`2.05×`** y la RAM residente del host baja de **`25–32 GB` a `~1.0–1.2 GB` (`−95%` ~ `−97%`)**, permitiendo que las plataformas comerciales se atrevan de verdad con el apagado elástico agresivo y dejen de pagar servidores de gran memoria y GPU ociosas.
+
+### 6. Arquitectura de jerarquía de VRAM desacoplada y multinivel: base para «tarjetas de consumo de baja VRAM + red global de GPU ociosas + Xihe Personal Desktop Edition»
+- **El punto de dolor oculto del sector**: la mayoría de las optimizaciones de inferencia de alto rendimiento solo codifican lógica estática residente para tarjetas de centro de datos de 80 GB; al pasar a tarjetas de consumo de 24 GB / 16 GB / 12 GB quedan totalmente inservibles, dejando fuera de la oferta comercial de video grandes volúmenes de GPU ya existentes.
+- **Solución desde los primeros principios**: Xihe desacopla desde la abstracción superior **la planificación de cómputo, la política de residencia de pesos, la zona de trabajo de activaciones por solicitud y la transmisión por etapas en streaming** en un motor de jerarquía de VRAM dinámicamente orquestable según el nivel de hardware:
+  - **Tarjeta de estación de trabajo de 96 GB**: residencia completa de toda la cadena en VRAM, rendimiento insignia de latencia extremadamente baja;
+  - **Tarjeta de consumo principal de 32 GB (RTX 5090)**: copia cero por etapas + doble búfer asíncrono en streaming, ejecutando de forma estable la generación conjunta audio-video de 15 segundos a plena resolución;
+  - **Hoja de ruta de descenso gradual (RTX 4090 → 4080 / 3090 / 4060 / 3060)**: sobre el mismo motor nativo se siguen puliendo la residencia jerárquica y la planificación de streaming para baja VRAM, habilitando tanto bandas de precios populares multinivel para las API como la futura **red global de cómputo elástico con GPU ociosas** y el **Xihe Personal Desktop Edition de un clic**.
+
+> **¿Por qué esta capacidad no se puede clonar fácilmente?**
+> La verdadera ventaja defensiva nunca reside en un truco aislado: nace del acoplamiento estrecho de las seis capas de optimización transversal (E/S de almacenamiento × RAM del host × asignación determinista de VRAM × Low-Bit con remodelado de distribución × kernel nativo Roofline de Blackwell × enrutamiento bimodal por trayectoria) bajo **265,000+ líneas de código C++20/CUDA puro**, una densidad de pruebas **`1.06 : 1`** y **70+ experimentos de falsificación en silicio real**, formando un bucle cerrado de ingeniería.
 
 ---
 
