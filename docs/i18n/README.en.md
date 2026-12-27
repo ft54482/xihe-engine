@@ -29,9 +29,28 @@
 
 ---
 
-> **Xihe (羲和)** is a clean-room **pure C++20 / CUDA native multimodal audio-video diffusion inference engine** built from first principles by **[9hao Orange / OrangePro](https://v.nat6.net)**.
+> **Xihe (羲和)** — named after the ancient Solar Charioteer in the *Shan Hai Jing* (*Classic of Mountains and Seas*) who governs light and time (*Drive the Sun. Weave Light & Time.*) — is a **bare-metal C++20 / CUDA native multimodal audio-video inference engine** rewritten from scratch with rigorous layer-by-layer parity by **[9hao Orange (OrangePro)](https://v.nat6.net)**.
 >
-> **This repository is a public technology & commercial capability showcase (core source code is proprietary and not published here).** Its mission is to show global **elastic GPU platforms, commercial AI API providers, enterprise teams, and creative studios** how bare-metal systems engineering unlocks an entirely new **unit-economics model, business model, and profitability curve** for production AI video generation.
+> **What Immediately Sets Xihe Apart From Every Framework Wrapper**:
+> - **265,000+ LOC of clean-room C++20 / CUDA** — including **75,000+ LOC of hand-written native GPU kernels** and **137,000+ LOC of automated & layer-by-layer verification suites** (`1.06 : 1` test-to-source ratio) — with **zero Python, zero PyTorch, zero open-source ML frameworks, and zero runtime JIT**;
+> - **Systems-Level Breakthroughs**: **4.5× faster elastic cold start (`~90 s → ~20 s`)**, **−95% to −97% host RAM (`~1.2 GB`)**, and **dramatically lower GPU hardware barriers** (15s 768p joint A/V on a single 32 GB consumer GPU, expanding down to RTX 4090 / 4080 / 3090 / 4060 / 3060) — unlocking **aggressive scale-to-zero shutdown** and **multi-tier API profitability**;
+> - **Go-To-Market Focus (To B Deep Commercialization + C-End / Developer API)**: Built primarily for **To B commercial engine licensing, elastic platform integration, and bespoke enterprise customization**, while serving **developers and C-end users** with high-value APIs via **[9hao Orange (v.nat6.net)](https://v.nat6.net)** and our upcoming one-click personal desktop ecosystem (*public capability showcase only — core source code is proprietary and not published here*).
+
+---
+
+## Fundamental Difference: Xihe Bare-Metal Rebuild vs Mainstream Optimization Stacks
+
+Most AI video optimization solutions on the market remain **surface-level patches on top of Python + PyTorch / open-source node frameworks** — applying off-the-shelf quantization scripts, fast-sampling LoRAs, or post-processing overlays. Because they never touch the underlying execution substrate, they still suffer **slow cold starts, massive host RAM bloat, enterprise-GPU lock-in, and quality degradation under compression**.
+
+**Xihe takes a fundamentally different systems route — rewriting the entire stack from storage I/O and memory arenas down to native GPU kernel libraries, verified layer-by-layer against high-precision references:**
+
+| Dimension | Mainstream Surface Optimizations (Quant Scripts / Fast LoRAs / Framework Wrappers) | Xihe Full-Stack Bare-Metal Engine Rebuild |
+|---|---|---|
+| **Architectural Depth** | Surface plugins on Python / PyTorch / open-source graph frameworks (off-the-shelf compression, LoRA speedups, effect overlays) | **265,000+ LOC clean-room C++20/CUDA** (**75,000+ LOC custom GPU kernel library**), completely eliminating Python & third-party ML frameworks |
+| **Elastic Boot & Idle Burn** | 90s–180s+ cold starts + runtime JIT compilation stalls; platforms dare not shut down during off-peak hours | **`~20 s` cold start (`4.5×` faster) + zero JIT**, enabling instant wake-to-serve and **aggressive scale-to-zero shutdown** |
+| **Hardware & Host RAM Floor** | Locked to high-RAM enterprise servers (`25–32 GB` host RAM/GPU) and scarce 80–96 GB datacenter cards | **Host RAM cut `95%–97%` (`~1.2 GB`)**; single 32 GB GPU runs 15s joint A/V cleanly, scaling down toward **4090/4080/3090/4060/3060** |
+| **Fidelity & Consistency** | LoRA shortcuts and naive compression distort native model distributions (waxy skin, broken motion, A/V drift) | **Layer-by-layer numerical parity + 70+ real-silicon falsifications + 4-layer veto quality gate**, 100% cross-node determinism |
+| **To B Business Model Ceiling** | Identical cost curves force commodity price wars with thin margins | Unlocks **To B commercial customization**, **multi-tier API pricing matrices**, and a **global idle-GPU elastic supply network** |
 
 ---
 
