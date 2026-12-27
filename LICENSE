@@ -1,0 +1,25 @@
+Proprietary Showcase & Commercial Licensing Notice
+
+Copyright (c) 2026 9hao Orange (OrangePro) — https://v.nat6.net
+All rights reserved.
+
+This repository is a public technology overview, verified benchmark showcase,
+and commercial partnership portal for the Xihe (羲和) native C++20/CUDA
+audiovisual inference engine.
+
+1. No Source Code License:
+   No source code, compiled binaries, model weights, or proprietary algorithms
+   of the Xihe engine are distributed in this repository.
+
+2. Documentation & Assets:
+   You may view, share links to, and cite the public documentation and benchmark
+   summaries in this repository with attribution to 9hao Orange (https://v.nat6.net).
+   Unauthorized commercial reproduction, misrepresentation, or derivative
+   redistribution of the brand, visual assets, or proprietary materials is
+   prohibited without prior written consent.
+
+3. Commercial Licensing, Idle-GPU Network & API Partnerships:
+   For commercial engine licensing, global idle-GPU compute network onboarding,
+   private cluster deployment, or API platform integration, please contact us
+   via https://v.nat6.net, email yuxiang.han@gmail.com, or open an issue in
+   this repository.
