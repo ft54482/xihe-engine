@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../assets/xihe-banner.png" alt="Xihe — Bare-Metal C++20/CUDA Audiovisual Inference Engine | OrangePro" width="100%" />
+  <img src="../../assets/xihe-banner.jpg" alt="Xihe — Bare-Metal C++20/CUDA Audiovisual Inference Engine | OrangePro" width="100%" />
 </p>
 
 <p align="center">

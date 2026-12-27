@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../assets/xihe-banner.png" alt="Xihe 羲和 — 베어메탈 C++20/CUDA 오디오·비디오 네이티브 추론 엔진 | 9hao Orange / OrangePro" width="100%" />
+  <img src="../../assets/xihe-banner.jpg" alt="Xihe 羲和 — 베어메탈 C++20/CUDA 오디오·비디오 네이티브 추론 엔진 | 9hao Orange / OrangePro" width="100%" />
 </p>
 
 <p align="center">

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../assets/xihe-banner.png" alt="Xihe — Motor de inferencia audiovisual nativo C++20/CUDA en bare-metal | 9hao Orange / OrangePro" width="100%" />
+  <img src="../../assets/xihe-banner.jpg" alt="Xihe — Motor de inferencia audiovisual nativo C++20/CUDA en bare-metal | 9hao Orange / OrangePro" width="100%" />
 </p>
 
 <p align="center">

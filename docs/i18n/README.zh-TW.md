@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../assets/xihe-banner.png" alt="Xihe 羲和 — 裸金屬 C++20/CUDA 音視訊原生推論引擎 | 9號橙子" width="100%" />
+  <img src="../../assets/xihe-banner.jpg" alt="Xihe 羲和 — 裸金屬 C++20/CUDA 音視訊原生推論引擎 | 9號橙子" width="100%" />
 </p>
 
 <p align="center">

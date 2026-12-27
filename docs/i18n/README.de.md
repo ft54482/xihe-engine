@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../assets/xihe-banner.png" alt="Xihe — Bare-Metal-Inferenz-Engine für Audio und Video in reinem C++20/CUDA | 9hao Orange / OrangePro" width="100%" />
+  <img src="../../assets/xihe-banner.jpg" alt="Xihe — Bare-Metal-Inferenz-Engine für Audio und Video in reinem C++20/CUDA | 9hao Orange / OrangePro" width="100%" />
 </p>
 
 <p align="center">
