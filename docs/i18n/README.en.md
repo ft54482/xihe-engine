@@ -21,12 +21,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-265K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 265K+ LOC" />
+  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-302K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 302K+ LOC" />
   <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20PTX%3D0-272522?style=flat-square" alt="Zero Python Zero PyTorch PTX=0" />
+  <img src="https://img.shields.io/badge/2K%20Super--Res-5.47%C3%97%20(~10s)-B87D23?style=flat-square" alt="2K Super-Res 5.47x" />
   <img src="https://img.shields.io/badge/Single%20RTX%205090-1.54%C3%97%20vs%20TELA-B87D23?style=flat-square" alt="1.54x vs TELA" />
   <img src="https://img.shields.io/badge/Cloud%20Cold%20Start-4.5%C3%97%20(~20s)-272522?style=flat-square" alt="4.5x Cold Start" />
   <img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25%20(~1.2%20GB)-161513?style=flat-square" alt="Host RAM -95% to -97%" />
-  <img src="https://img.shields.io/badge/Test%20Ratio-1.06%20%3A%201%20%7C%2070%2B%20Falsifications-272522?style=flat-square" alt="Test Ratio 1.06:1" />
+  <img src="https://img.shields.io/badge/Test%20Ratio-1.04%20%3A%201%20%7C%2086%20Falsifications-272522?style=flat-square" alt="Test Ratio 1.04:1 | 86 Falsifications" />
 </p>
 
 <p align="center">
@@ -43,7 +44,8 @@
 
 > **Xihe (羲和)** — named after the ancient Solar Charioteer in the *Shan Hai Jing* who governs light and time (*Drive the Sun. Weave Light & Time.*) — is a **clean-room, bare-metal C++20 / CUDA native multimodal audio-video inference engine** built from scratch by **[9hao Orange (OrangePro)](https://v.nat6.net/?lang=en)**.
 >
-> - **265,000+ LOC of clean-room C++20 / CUDA** (**75,000+ LOC** rewritten native GPU kernels + **137,000+ LOC** automated & layer-by-layer parity tests, `1.06 : 1` test ratio) — **zero Python, zero PyTorch, zero external ML frameworks, zero runtime PTX JIT**;
+> - **302,000+ LOC of clean-room C++20 / CUDA** (**154,000+ LOC** automated & layer-by-layer parity tests, `1.04 : 1` test ratio, **86 real-silicon falsifications** archived) — **zero Python, zero PyTorch, zero external ML frameworks, zero runtime PTX JIT**;
+> - **Latest `v1.9.18` 2K Super-Resolution Breakthrough (now in full production)**: the native 2K pixel super-resolution pipeline, accelerated via implicit Tensor Core execution, delivers **`5.47×` speedup (`~60.85 s → 9.5–11.3 s`, saving `~50 s` per 2K job)**; a single 32 GB RTX 5090 completes a full 5s 2K end-to-end render in only **`~93 s`** (`64.04 dB / 100% ≤ 1 LSB`, zero 2K grid artifacts, peak VRAM only `23.75 GB` with `6 GB` headroom);
 > - **Single RTX 5090 (32 GB) Head-to-Head vs. TELA**: **`1.54×` faster end-to-end (`-35%` latency)** across all 3 official benchmark workloads, **`2.36×` faster encoding**, **`~1.2–1.4 GB` resident host RAM (`−95%` to `−97%`)**, and **`4.5×` faster cloud cold start (`~90s → ~20s`)**, offering both full-precision **`Xihe-Max`** and accelerated **`Xihe`** tiers on the exact same weights;
 > - **Ecosystem & Commercialization**: Built for **To B commercial engine licensing, elastic GPU clouds, and API marketplaces**, while welcoming **idle GPUs worldwide (any VRAM size)** into our upcoming elastic compute network and serving creators online at **[v.nat6.net](https://v.nat6.net/?lang=en)** & **[9Hao Studio](https://v.nat6.net/studio)** (*public capability showcase only — proprietary engine source is not published here*).
 
@@ -182,8 +184,9 @@
 | **15s 768p Multi-Ref Joint A/V (Full Precision)** | `~1,962 s` (dense) / `~670 s` (PyTorch) | **Runs cleanly in 32 GB** (`460 s` core DiT) | **`493.7 s`** full end-to-end (`8m 13s`) | **`4.26×`** vs. dense · **`1.36×`** vs. PyTorch |
 | **5s 480p Joint A/V (Xihe-Max Flagship)** | `~48 s` (early) | **`37–41 s`** | **`31.4 s`** (all-5-stage VRAM resident) | **100% deterministic** across nodes |
 | **5s 480p Joint A/V (Xihe Elastic Lane)** | `~39–42 s` (baseline) | **`~28 s`** (**`27%–31%` faster**) | Per-request isolated (VIP stays full-precision) | **Zero extra VRAM · zero extra weights** |
+| **5s 2K Pixel Super-Resolution Stage (`v1.9.18` Breakthrough)** | `~60.85 s` (traditional explicit expansion) | **`9.5–11.3 s`** (full 5s 2K job **`~93 s`**, peak **`23.75 GB`**) | Roadmap rolling upgrade | **`5.47×` SR speedup** (saves `~50 s`/job · `64.04 dB`, zero grid artifacts) |
 | **5s 768p / 2K High-Resolution (Full Precision)** | Frequent OOM on 32 GB | All resolutions inside `≤ 26.8 GB` | **`~86 s` (768p)** · **`~155 s` (2K)** | Predictable commercial SLA delivery |
-| **Native Sparse Attention Kernel Throughput** | `~233 TF/s` (BF16) | **`~600 TOP/s`** | **`~609 TOP/s`** | **Zero register spill · zero runtime PTX JIT** |
+| **Blackwell SM120 Native Kernel Throughput** | `~233 TF/s` (BF16) | Linear layer **`739.5 TOP/s` (`88.2%`)** · Sparse attention **`533.8 TOP/s` (at full `575 W` TDP)** | **`~609 TOP/s`** | **Zero register spill · zero runtime PTX JIT · approaching physical silicon limits** |
 
 ---
 
@@ -191,10 +194,10 @@
 
 | Dimension | Mainstream Surface Optimizations (Quant Scripts / Fast LoRAs / Framework Wrappers) | Xihe Full-Stack Bare-Metal Engine Rebuild |
 |---|---|---|
-| **Architectural Depth** | Surface plugins on Python / PyTorch / open-source graph frameworks | **265,000+ LOC clean-room C++20/CUDA** (**75,000+ LOC custom GPU kernel library**), zero Python & third-party ML frameworks |
-| **Elastic Boot & Idle Burn** | `90s–180s+` cold starts + runtime JIT stalls; platforms keep GPUs idling off-peak | **`~20 s` cold start (`4.5×` faster) + zero JIT**, enabling instant wake-to-serve and **aggressive scale-to-zero shutdown** |
-| **Hardware & Host RAM Floor** | Locked to high-RAM enterprise servers (`25–32 GB` host RAM/GPU) and 80–96 GB datacenter cards | **Host RAM cut `95%–97%` (`~1.2 GB`)**; single 32 GB GPU runs 15s joint A/V cleanly, scaling down toward **4090/4080/3090/4060/3060** |
-| **Fidelity & Consistency** | LoRA shortcuts and naive compression distort textures, text, and audio sync | **Layer-by-layer numerical parity + 70+ real-silicon falsifications + 4-layer veto quality gate**, 100% cross-node determinism |
+| **Architectural Depth** | Surface plugins on Python / PyTorch / open-source graph frameworks | **302,000+ LOC clean-room C++20/CUDA** (including a fully rewritten native GPU kernel library and super-resolution pipeline), zero Python & third-party ML frameworks |
+| **Elastic Boot & Idle Burn** | `90s–180s+` cold starts + runtime JIT stalls; platforms keep GPUs idling off-peak | **`~20 s` cold start (`4.5×` faster) + zero JIT + multi-GPU page-cache coordinated cold boot**, enabling instant wake-to-serve and **aggressive scale-to-zero shutdown** |
+| **Hardware & Host RAM Floor** | Locked to high-RAM enterprise servers (`25–32 GB` host RAM/GPU) and 80–96 GB datacenter cards | **Host RAM cut `95%–97%` (`~1.2 GB`)**; single 32 GB GPU runs 15s joint A/V and `~93 s` 2K high-resolution output cleanly, scaling down toward **4090/4080/3090/4060/3060** |
+| **Fidelity & Consistency** | LoRA shortcuts and naive compression distort textures, text, and audio sync | **Layer-by-layer numerical parity + 86 real-silicon falsifications + 4-layer veto quality gate + lossless multi-format media compatibility (C2PA/MPF/WebP)**, 100% cross-node determinism |
 | **To B Business Ceiling** | Identical cost curves force commodity price wars | Unlocks **To B commercial customization**, **multi-tier API pricing matrices**, and a **global idle-GPU elastic supply network** |
 
 ---
@@ -240,8 +243,8 @@ flowchart LR
 
 ## 🛡️ 4-Layer Commercial Quality Gate
 
-- **`265,000+` LOC** clean-room C++20/CUDA with **`137,000+` LOC** of automated tests (**`1.06 : 1` test-to-source ratio**).
-- **Layer-by-Layer Parity + `70+` Real-Silicon Falsifications**: Every failed or quality-degrading optimization shortcut is permanently archived so it never reaches production.
+- **`302,000+` LOC** clean-room C++20/CUDA with **`154,000+` LOC** of automated tests (**`1.04 : 1` test-to-source ratio**).
+- **Layer-by-Layer Parity + `86` Real-Silicon Falsifications**: Every failed or quality-degrading optimization shortcut is permanently archived so it never reaches production (including mapping the SM120 `575 W` power wall and training-free low-bit precision limits), while advancing next-generation **spectral multi-scale coarse-grid warmup (single step `4.61×`, zero extra VRAM, 790 frames fully blind-reviewed)** and joint distillation frontiers.
 - **4 Veto Layers**:
   1. **Multi-Dimensional Objective Telemetry**: Periodic spectral artifacts, temporal boundary jumps, tail-frame decay, noise floor, and audio loudness / true-peak clipping checks.
   2. **Native Multimodal A/V Blind Review**: Synchronized full-clip video + audio blind evaluation and randomized A/B audits.

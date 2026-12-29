@@ -69,8 +69,10 @@
 | **15 秒 768P 多图+多音频参考（全精档）** | `~1,962 s` / `~670 s` | **`460 s`** 核心生成（32 GB 零 OOM） | **`493.7 s`** 端到端完整成片 | 较早期基线 **`4.26×`**，较 PyTorch **`1.36×`** |
 | **5 秒 480P 音画联合（Xihe-Max 全精档）** | `~48.1 s` | **`37.3–41.6 s`** | **`31.4 s`** | 旗舰精确基线，跨节点逐字节一致 |
 | **5 秒 480P 音画联合（Xihe 弹性加速档）** | `~39–42 s` | **`27.7–28.7 s`**（**`−27% ~ −31%`**） | 支持按单实时隔离 | 零新增显存、零额外权重、不重训 |
+| **5 秒 2K 像素超分阶段（`v1.9.18` 新突破）** | `~60.85 s`（传统显式展开） | **`9.5–11.3 s`**（5s 2K 整单 **`~93 s`**，峰值 **`23.75 GB`**） | 规划同步滚动升级 | **超分 `5.47×` 提速**（单单省 `~50 s` · `64.04 dB / 100% ≤ 1 LSB` · 零 2K 网格伪影） |
 | **5 秒 768P 音画联合（全精档）** | 32 GB 极易显存溢出 | 32 GB 稳跑（峰值 `≤ 26.8 GB`） | **`85.8–88.9 s`** | 全链路显存常驻，极低 PCIe 传输 |
-| **5 秒 2K 超清音画联合（全精档）** | 32 GB 极易显存溢出 | 32 GB 全程稳跑 | **`155.0–159.0 s`** | 原生超分闭环，杜绝高分辨率网格伪影 |
+| **5 秒 2K 超清音画联合（全精档）** | 32 GB 极易显存溢出 | 32 GB 全程稳跑（`v1.9.18` 峰值 `23.75 GB` 余 `6 GB`） | **`155.0–159.0 s`** | 原生超分闭环，杜绝高分辨率网格伪影 |
+| **Blackwell SM120 原生算子实测吞吐** | `~233 TF/s`（常规 BF16） | Linear **`739.5 TOP/s` (`88.2%`)** · Sparse Attn **`533.8 TOP/s` (`575 W` TDP)** | **`~609 TOP/s`** | 实机验证已逼近硅片物理功耗墙，零 PTX / 零溢出 |
 
 ---
 
@@ -78,9 +80,11 @@
 
 All performance figures reported in this showcase are measured end-to-end on real NVIDIA Blackwell silicon (**RTX 5090 32 GB** and **RTX PRO 6000 96 GB**) after passing deterministic reproducibility checks and a 4-layer commercial audiovisual quality gate:
 
+- **Latest `v1.9.18` 2K Super-Resolution Breakthrough (Production-Live)**: Native implicit-GEMM 2K upscaling delivers **`5.47×` speedup (`~60.85 s → 9.5–11.3 s`, saving `~50 s` per 2K clip)**, bringing end-to-end 5s 2K generation on a single 32 GB RTX 5090 down to **`~93 s`** with **`64.04 dB` (`100% ≤ 1 LSB`) fidelity**, zero 2K grid artifacts, and **`23.75 GB` peak VRAM** (`6 GB` headroom), with an automatic zero-dependency `1.83×` bit-exact fallback.
+- **Verified Blackwell SM120 Hardware Ceiling**: **`739.5 TOP/s`** W8A8 Linear (`88.2%` of peak) and **`533.8 TOP/s`** Sparse INT8 Attention at full **`575 W` TDP** — proving bare-metal operator saturation while unlocking next-wave algorithmic speedups (2D-DCT spectral coarse-grid warmup `4.61×` per coarse step with `+0 B` VRAM, validated by 790-frame blind review).
 - **Head-to-Head vs. TELA on Single RTX 5090**: **660.4 s vs. 1,016.4 s (`1.54×` faster, `-35%` latency)** across all 3 official benchmark workloads, **`2.36×` faster encoding**, **`1.4 GiB`** steady host RAM, and broadcast-safe **`-1.0 dBTP`** zero-clipping audio.
-- **Elastic Cold Warmup**: **~90 s → ~20 s (`4.5×` speedup)** over distributed cloud storage; **`2.05×`** single-card container storage speedup — enabling aggressive scale-to-zero GPU power policies.
+- **Elastic Cold Warmup**: **~90 s → ~20 s (`4.5×` speedup)** over distributed cloud storage; **`2.05×`** single-card container storage speedup + multi-GPU page-cache Lead-First fast boot — enabling aggressive scale-to-zero GPU power policies.
 - **Host RAM Slimming**: Resident `VmRSS` cut from **25–32 GB down to ~1.0–1.2 GB (`−95%` to `−97%`)**.
-- **Engineering Scale**: **265,000+ LOC** clean-room C++20/CUDA with **137,000+ LOC** of automated tests (**`1.06 : 1`** test-to-source ratio), **70+ empirical silicon falsifications**, zero runtime PTX JIT, zero register spill, and zero sanitizer errors.
+- **Engineering Scale**: **302,000+ LOC** clean-room C++20/CUDA with **154,000+ LOC** of automated tests (**`1.04 : 1`** test-to-source ratio), **86 empirical silicon falsifications**, lossless C2PA/APP11/MPF/WebP media ingestion, zero runtime PTX JIT, zero register spill, and zero sanitizer errors.
 
 For commercial licensing, API integration, or idle-GPU onboarding, visit **[https://v.nat6.net](https://v.nat6.net)** or read [COMMERCIAL.md](./COMMERCIAL.md).

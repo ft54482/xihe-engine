@@ -21,11 +21,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-265K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 265K+ LOC" />
+  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-302K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 302K+ LOC" />
   <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20PTX%3D0-272522?style=flat-square" alt="Zero Python Zero PyTorch PTX=0" />
+  <img src="https://img.shields.io/badge/2K%20Super--Res-5.47%C3%97%20(~10s)-B87D23?style=flat-square" alt="2K Super-Res 5.47x" />
   <img src="https://img.shields.io/badge/Single%20RTX%205090-1.54%C3%97%20vs%20TELA-B87D23?style=flat-square" alt="1.54x vs TELA" />
   <img src="https://img.shields.io/badge/Cloud%20Cold%20Start-4.5%C3%97%20(~20s)-272522?style=flat-square" alt="4.5x Cold Start" />
   <img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25%20(~1.2%20GB)-161513?style=flat-square" alt="Host RAM" />
+  <img src="https://img.shields.io/badge/Test%20Ratio-1.04%20%3A%201%20%7C%2086%20Falsifications-272522?style=flat-square" alt="Test Ratio 1.04:1 | 86 Falsifications" />
 </p>
 
 ---
@@ -33,7 +35,8 @@
 > **Xihe (羲和)** — nommé d'après l'aurige solaire du *Shan Hai Jing* (*Classique des monts et des mers*), qui gouverne la lumière et le temps (*Drive the Sun. Weave Light & Time.*) — est un **moteur d'inférence multimodal natif audio-vidéo en C++20 / CUDA bare-metal** réécrit depuis zéro avec une rigoureuse parité couche par couche par **[9hao Orange / OrangePro (9号橙子)](https://v.nat6.net)**.
 >
 > **Ce qui distingue immédiatement Xihe de tout habillage de framework** :
-> - **265,000+ lignes de C++20 / CUDA développées en propre** — dont **75,000+ lignes de bibliothèque de kernels GPU natifs entièrement réécrite** et **137,000+ lignes de suites de tests automatisés et de parité couche par couche** (ratio tests/source `1.06 : 1`) — avec **zéro Python, zéro PyTorch, zéro framework ML open source et zéro JIT à l'exécution** ;
+> - **302,000+ lignes de C++20 / CUDA développées en propre** — dont **154,000+ lignes de suites de tests automatisés et de parité couche par couche** (ratio tests/source `1.04 : 1`, bibliothèque de **86 falsifications empiriques sur silicium réel**) — avec **zéro Python, zéro PyTorch, zéro framework ML open source et zéro JIT à l'exécution** ;
+> - **Dernière percée `v1.9.18` en super-résolution 2K (déjà en production intégrale)** : le pipeline natif de super-résolution de pixels 2K, accéléré par exécution implicite sur Tensor Cores, atteint **`5.47×` d'accélération (`~60.85 s → 9.5–11.3 s`, `~50 s` économisées par rendu 2K)** ; une seule RTX 5090 de 32 GB réalise un rendu complet 5s 2K de bout en bout en seulement **`~93 s`** (`64.04 dB / 100% ≤ 1 LSB`, zéro artefact de grille 2K, pic de VRAM seulement `23.75 GB` avec `6 GB` de marge) ;
 > - **Percées à l'échelle système** : **démarrage à froid élastique 4.5× plus rapide (`~90 s → ~20 s`)**, **RAM hôte réduite de `95%–97%` (jusqu'à `~1.2 GB`)** et **seuils matériels drastiquement abaissés** (génération conjointe audio-vidéo 15s 768p sur une seule GPU grand public de 32 GB, avec extension vers RTX 4090 / 4080 / 3090 / 4060 / 3060) — débloquant l'**extinction élastique agressive** et la **rentabilité API multi-niveaux** ;
 > - **Positionnement marché (To B à commercialisation profonde + API pour développeurs et utilisateurs finaux)** : conçu en priorité pour **les licences commerciales de moteur To B, l'intégration en plateformes élastiques et la personnalisation d'entreprise sur mesure**, tout en servant **développeurs et utilisateurs finaux** avec des API à forte valeur via **[9hao Orange (v.nat6.net)](https://v.nat6.net)** et notre futur écosystème bureau personnel en un clic (*vitrine publique de capacités uniquement — le code source cœur est propriétaire et n'est pas publié ici*).
 
@@ -114,10 +117,10 @@ La plupart des solutions d'optimisation de vidéo par IA sur le marché restent 
 
 | Dimension | Optimisations de surface courantes (scripts de quantification / LoRAs rapides / wrappers de framework) | Reconstruction bare-metal full-stack de Xihe |
 |---|---|---|
-| **Profondeur architecturale** | Greffons de surface sur Python / PyTorch / frameworks de graphes open source (compression générique, accélérations LoRA, couches d'effets) | **265,000+ lignes de C++20/CUDA développées en propre** (**bibliothèque de kernels GPU personnalisée de 75,000+ lignes**), éliminant totalement Python et les frameworks ML tiers |
-| **Démarrage élastique et gaspillage au repos** | Démarrages à froid de 90s–180s+ avec arrêts de compilation JIT à l'exécution ; les plateformes n'osent pas éteindre en heures creuses | **Démarrage à froid de `~20 s` (`4.5×` plus rapide) + zéro JIT**, prise en charge en quelques secondes et **extinction élastique agressive** |
-| **Matériel et plancher de RAM hôte** | Verrouillé sur des serveurs d'entreprise à grande mémoire (`25–32 GB` de RAM hôte/GPU) et de rares cartes datacenter de 80–96 GB | **RAM hôte réduite de `95%–97%` (`~1.2 GB`)** ; une seule GPU de 32 GB exécute la génération conjointe A/V de 15s avec stabilité, avec extension vers **4090/4080/3090/4060/3060** |
-| **Fidélité et cohérence** | Les raccourcis LoRA et la compression brute déforment les distributions natives du modèle (aspect plastique, mouvement cassé, dérive audio-vidéo) | **Parité numérique couche par couche + 70+ falsifications sur silicium réel + contrôle qualité à veto 4 niveaux**, déterminisme 100% entre nœuds |
+| **Profondeur architecturale** | Greffons de surface sur Python / PyTorch / frameworks de graphes open source (compression générique, accélérations LoRA, couches d'effets) | **302,000+ lignes de C++20/CUDA développées en propre** (avec bibliothèque native de kernels GPU entièrement réécrite et pipeline de super-résolution), éliminant totalement Python et les frameworks ML tiers |
+| **Démarrage élastique et gaspillage au repos** | Démarrages à froid de 90s–180s+ avec arrêts de compilation JIT à l'exécution ; les plateformes n'osent pas éteindre en heures creuses | **Démarrage à froid de `~20 s` (`4.5×` plus rapide) + zéro JIT + démarrage à froid coordonné par cache de pages multi-GPU**, prise en charge en quelques secondes et **extinction élastique agressive** |
+| **Matériel et plancher de RAM hôte** | Verrouillé sur des serveurs d'entreprise à grande mémoire (`25–32 GB` de RAM hôte/GPU) et de rares cartes datacenter de 80–96 GB | **RAM hôte réduite de `95%–97%` (`~1.2 GB`)** ; une seule GPU de 32 GB exécute la génération conjointe A/V de 15s et la sortie 2K haute résolution en `~93 s` avec stabilité, avec extension vers **4090/4080/3090/4060/3060** |
+| **Fidélité et cohérence** | Les raccourcis LoRA et la compression brute déforment les distributions natives du modèle (aspect plastique, mouvement cassé, dérive audio-vidéo) | **Parité numérique couche par couche + 86 falsifications sur silicium réel + contrôle qualité à veto 4 niveaux** + compatibilité médias sans perte multi-formats (C2PA/MPF/WebP), déterminisme 100% entre nœuds |
 | **Plafond du modèle commercial To B** | Des courbes de coûts identiques imposent des guerres des prix à faibles marges | Débloque la **personnalisation commerciale To B**, les **matrices tarifaires API multi-niveaux** et un **réseau mondial d'approvisionnement élastique en GPU oisives** |
 
 ---
@@ -191,8 +194,9 @@ flowchart LR
 | **Génération conjointe audio-vidéo 15 s 768P multi-références (pleine précision)** | `~1,962 s` (version dense initiale) / `~670 s` (PyTorch) | **32 GB mono-GPU stable sans OOM** (`460 s` de génération cœur) | **`493.7 s`** de bout en bout complet (`8 min 13 s`) | **`4.26×`** par rapport à la base initiale · **`1.36×`** par rapport à PyTorch |
 | **Génération conjointe audio-vidéo 5 s 480P (canal phare pleine précision)** | `~48 s` (initial) | **`37–41 s`** (pas complets, sans saut) | **`31.4 s`** (toutes étapes résidentes en VRAM) | **Reproduction déterministe à 100%** entre centres de données |
 | **Génération conjointe audio-vidéo 5 s 480P (canal accéléré élastique à forte concurrence)** | `~39–42 s` (pas complets) | **`~28 s`** (**`27%–31%` plus rapide**) | Isolation en temps réel par commande (VIP toujours en pleine précision) | **Zéro VRAM supplémentaire · zéro poids supplémentaire** |
+| **Étape de super-résolution de pixels 2K en 5 s (nouvelle percée `v1.9.18`)** | `~60.85 s` (expansion explicite traditionnelle) | **`9.5–11.3 s`** (rendu 2K 5s complet **`~93 s`**, pic **`23.75 GB`**) | Mise à niveau progressive selon feuille de route | **Accélération SR `5.47×`** (`~50 s` économisées par rendu · `64.04 dB` sans artefact de grille) |
 | **Sortie 5 s 768P / 2K haute résolution (pleine précision)** | OOM fréquent sur 32 GB | Toutes les résolutions dans `≤ 26.8 GB` | **`~86 s` (768P)** · **`~155 s` (2K)** | Livraison commerciale fiable et haute fidélité |
-| **Débit mesuré de l'opérateur natif d'attention creuse** | `~233 TF/s` (BF16 classique) | **`~600 TOP/s`** | **`~609 TOP/s`** | **Zéro débordement de registres · zéro PTX JIT à l'exécution** |
+| **Débit mesuré des opérateurs natifs Blackwell SM120** | `~233 TF/s` (BF16 classique) | Couche linéaire **`739.5 TOP/s` (`88.2%`)** · attention creuse **`533.8 TOP/s` (au TDP complet de `575 W`)** | **`~609 TOP/s`** | **Zéro débordement de registres · zéro PTX JIT à l'exécution · proche de la limite physique du silicium** |
 
 ---
 
@@ -202,7 +206,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph CORE["Moteur natif Xihe · Six piliers de premiers principes (265K+ LOC C++20/CUDA pur)"]
+    subgraph CORE["Moteur natif Xihe · Six piliers de premiers principes (302K+ LOC C++20/CUDA pur)"]
         P1["1. Arena déterministe bare-metal<br/>Zéro framework · Zéro PTX JIT · Zéro fragmentation"]
         P2["2. Low-Bit à distribution remodelée + lignes rouges de précision<br/>Équilibrage orthogonal · Isolation des voies sensibles · Bande latérale découplée"]
         P3["3. Kernel creux spatio-temporel guidé par Roofline<br/>Pipeline sur puce · Zéro débordement de registres · ~600 TOP/s"]
@@ -263,7 +267,7 @@ flowchart TB
   - **Feuille de route de descente graduelle (RTX 4090 → 4080 / 3090 / 4060 / 3060)** : sur le même moteur natif, la résidence hiérarchique et l'ordonnancement en streaming à faible VRAM sont perfectionnés en continu, ouvrant des gammes tarifaires populaires multi-niveaux pour les API et soutenant directement la future **réseau mondial de calcul élastique des GPU oisives** et le **Xihe Personal Desktop Edition en un clic**.
 
 > **Pourquoi cette capacité est-elle difficile à copier ?**
-> La véritable défense concurrentielle ne repose jamais sur une astuce open source isolée : elle naît du couplage étroit des six couches d'optimisation transversale (E/S de stockage × RAM hôte × allocation déterministe de VRAM × Low-Bit à distribution remodelée × kernel Roofline natif Blackwell × routage bimodal par trajectoire) sous **265,000+ lignes de code C++20/CUDA pur**, une densité de tests de **`1.06 : 1`** et **70+ expérimentations de falsification sur silicium réel**, formant une boucle d'ingénierie fermée.
+> La véritable défense concurrentielle ne repose jamais sur une astuce open source isolée : elle naît du couplage étroit des six couches d'optimisation transversale (E/S de stockage × RAM hôte × allocation déterministe de VRAM × Low-Bit à distribution remodelée × kernel Roofline natif Blackwell × routage bimodal par trajectoire) sous **302,000+ lignes de code C++20/CUDA pur**, une densité de tests de **`1.04 : 1`** et **86 expérimentations de falsification sur silicium réel**, formant une boucle d'ingénierie fermée.
 
 ---
 
@@ -271,8 +275,8 @@ flowchart TB
 
 Nous croyons fermement : **une vitesse qui ne résiste pas à l'inspection visuelle d'un client commercial n'a aucune valeur commerciale.** Derrière chaque bond de performance se trouve un système de vérification d'ingénierie extrêmement exigeant :
 
-- **265,000+ lignes de code C++20 / CUDA développées en propre**, dont plus de **137,000 lignes** de tests automatisés et de vérification de régression (**ratio tests/source jusqu'à `1.06 : 1`**).
-- **Comparaison numérique couche par couche + bibliothèque de plus de 70 réfutations empiriques sur silicium réel** : chaque remplacement d'opérateur est validé couche par couche face à des tenseurs de référence haute précision pour vérifier la borne d'erreur. L'équipe a systématiquement réfuté plus de **70** pistes apparemment séduisantes mais nuisibles à la qualité ou contre-productives, et les a archivées définitivement afin de ne jamais introduire de raccourcis médiocres en production.
+- **302,000+ lignes de code C++20 / CUDA développées en propre**, dont plus de **154,000 lignes** de tests automatisés et de vérification de régression (**ratio tests/source jusqu'à `1.04 : 1`**).
+- **Comparaison numérique couche par couche + bibliothèque de 86 réfutations empiriques sur silicium réel** : chaque remplacement d'opérateur est validé couche par couche face à des tenseurs de référence haute précision pour vérifier la borne d'erreur. L'équipe a systématiquement réfuté **86** pistes apparemment séduisantes mais nuisibles à la qualité ou contre-productives, et les a archivées définitivement afin de ne jamais introduire de raccourcis médiocres en production (y compris la cartographie sur matériel réel du mur de puissance SM120 à `575 W` et des limites de précision bas bit sans entraînement), tout en avançant la prochaine génération de **préchauffage spectral multi-échelle à grille grossière (pas unique `4.61×`, zéro VRAM supplémentaire, 790 images entièrement revues à l'aveugle)** et les frontières de distillation conjointe.
 - **Contrôle qualité commercial à quatre niveaux avec droit de veto** :
   1. **Inspection objective multidimensionnelle** : bloque automatiquement les artefacts périodiques en fréquence, les sauts temporels, l'atténuation de la dernière image, les angles morts de bruit et les anomalies de sonie ou d'écrêtage audio ;
   2. **Revue aveugle multimodale audio-vidéo** : la vidéo originale complète et la piste audio native sont injectées simultanément, avec vérification auditive aveugle sans prompt + évaluation A/B aléatoire scellée, pour éviter strictement les déformations de suivi de prompt et les décalages son-image ;
