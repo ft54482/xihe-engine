@@ -14,17 +14,18 @@
 </p>
 
 <p align="center">
-  <a href="https://v.nat6.net"><img src="https://img.shields.io/badge/Official%20Site-v.nat6.net-FF6B00?style=for-the-badge" alt="9hao Orange / OrangePro（9号橙子）公式サイト v.nat6.net" /></a>
-  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-10B981?style=for-the-badge" alt="ビジネス・GPU ネットワーク連絡先 yuxiang.han@gmail.com" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Cold%20Start-4.5%C3%97%20Faster%20(~20s)-2563EB?style=for-the-badge" alt="コールドスタート 4.5 倍高速化（約 20 秒）" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25-7C3AED?style=for-the-badge" alt="ホストメモリ 95%〜97% 削減" /></a>
+  <a href="https://v.nat6.net/?lang=ja#showcase"><img src="https://img.shields.io/badge/Live%203--Way%20Showcase-v.nat6.net-B87D23?style=for-the-badge" alt="Live Showcase v.nat6.net" /></a>
+  <a href="https://v.nat6.net/studio"><img src="https://img.shields.io/badge/9Hao%20Online%20Workbench-Open%20Studio-161513?style=for-the-badge" alt="9Hao Online Studio" /></a>
+  <a href="https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase"><img src="https://img.shields.io/badge/1080p%20Audio%20MP4-Showcase%20Release-272522?style=for-the-badge" alt="Showcase Release MP4" /></a>
+  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-161513?style=for-the-badge" alt="Email yuxiang.han@gmail.com" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Engine-Pure%20C%2B%2B20%20%2F%20CUDA-00599C?style=flat-square&logo=cplusplus" alt="Pure C++20 / CUDA" />
-  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20Zero%20JIT-111827?style=flat-square" alt="Python ゼロ・PyTorch ゼロ・JIT ゼロ" />
-  <img src="https://img.shields.io/badge/Codebase-265K%2B%20LOC%20%7C%20Test%20Ratio%201.06%3A1-4F46E5?style=flat-square" alt="265K+ 行・テスト比率 1.06:1" />
-  <img src="https://img.shields.io/badge/Hardware-PRO%206000%20%7C%205090%20%E2%86%92%204090%2F4080%2F3090%2F4060%2F3060%20%2B%20Desktop-76B900?style=flat-square&logo=nvidia" alt="ハードウェアとデスクトップ版ロードマップ" />
+  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-265K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 265K+ LOC" />
+  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20PTX%3D0-272522?style=flat-square" alt="Zero Python Zero PyTorch PTX=0" />
+  <img src="https://img.shields.io/badge/Single%20RTX%205090-1.54%C3%97%20vs%20TELA-B87D23?style=flat-square" alt="1.54x vs TELA" />
+  <img src="https://img.shields.io/badge/Cloud%20Cold%20Start-4.5%C3%97%20(~20s)-272522?style=flat-square" alt="4.5x Cold Start" />
+  <img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25%20(~1.2%20GB)-161513?style=flat-square" alt="Host RAM" />
 </p>
 
 ---
@@ -35,6 +36,73 @@
 > - **265,000+ 行の純自社開発 C++20 / CUDA**（**75,000+ 行の完全再実装ネイティブ GPU カーネルライブラリ** + **137,000+ 行の自動化・レイヤー別比較検証コード**、テスト／ソース比 `1.06 : 1`）を誇り、**Python ゼロ、PyTorch ゼロ、オープンソース深層学習フレームワーク依存ゼロ、実行時 JIT ゼロ**；
 > - **システムレベルの底層革新**：**4.5× の弾力的な超高速コールドスタート（`~90s → ~20s`）**、**ホスト常駐メモリの急減 `95%–97%`（`~1.2 GB` まで圧縮）**、**ハードウェア依存の障壁を断崖的に引き下げ**（32 GB コンシューマー単一 GPU で 15 秒フル解像度の音声・映像同時生成を安定実行し、4090 / 4080 / 3090 / 4060 / 3060 へ継続進化）。これにより **積極的な弾力シャットダウン** と **多層 API 収益モデル** を現実のものにします；
 > - **事業ポジション（To B 深層商業カスタマイズ + C 向け／開発者 API）**：**B 向け弾力コンピューティングプラットフォーム、API 事業者、企業顧客**にエンジンの商用ライセンスと深層商業カスタマイズを提供し、**C 向けユーザーと開発者**には **[9号橙子（v.nat6.net）](https://v.nat6.net)** を通じて高コスパな API サービスと将来の個人向けデスクトップ・ワンクリック導入エコシステムを届けます（本リポジトリは公開能力と商業連携のショーケースであり、**エンジン核心ソースコードは非公開**です）。
+
+---
+
+## 🎬 実機3系統同期動画比較（単一 RTX 5090）
+
+> 全ケースを **同一の単一 NVIDIA RTX 5090（32 GB, `sm_120`）** 上で公式参照画像・`1344×768`・`seed=42`・同一プロンプトにて実測。左：MiniMax H3 公式（2K）· 中：TELA CLI · 右：**Xihe 純粋 C++20 / CUDA エンジン**。
+>
+> 🔊 **[v.nat6.net で3系統ネイティブ音声のブラインド比較＆Xihe-Max 切替](https://v.nat6.net/?lang=ja#showcase)** · 📥 **[1080p 原音付き3系統比較 MP4 (`v1.9.16-showcase`)](https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase)**
+
+### ケース 01 · ゲーム UI 装備切替＆走行（`15.1s · Ref2VA · 1344×768`）
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=ja#showcase"><img src="../../assets/demos/case01_game_ui_3way.webp" alt="Case 01 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `337.2s`** vs TELA `505.6s`（**`1.50×` 高速 / `-33%`、168.4秒短縮**）。`CONFIRM CONFIG` と粒子消散を忠実に維持、音声 `-14.7 LUFS` ゼロクリップ · [▶ 1080p 原音 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case01_game_ui_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 4系統キーフレーム比較を展開（Official / TELA / Xihe-Max / Xihe）</summary>
+<p align="center"><img src="../../assets/demos/case01_game_ui_4way_keyframes.jpg" alt="Case 01 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### ケース 02 · 地下 Trap 探偵 MV（`10.1s · Ref2VA · 1344×768`）
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=ja#showcase"><img src="../../assets/demos/case02_trap_mv_3way.webp" alt="Case 02 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `212.8s`** vs TELA `332.4s`（**`1.56×` 高速 / `-36%`**）。英字タイトル `BROTHERS` が鮮明（TELA は誤記）、放送基準 **`-1.0 dBTP` ゼロクリップ** · [▶ 1080p 原音 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case02_trap_mv_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 4系統キーフレーム比較を展開（Official / TELA / Xihe-Max / Xihe）</summary>
+<p align="center"><img src="../../assets/demos/case02_trap_mv_4way_keyframes.jpg" alt="Case 02 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### ケース 03 · 2人のマジシャン衣装交換（`6.6s · I2VA · 1344×768`）
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=ja#showcase"><img src="../../assets/demos/case03_magicians_3way.webp" alt="Case 03 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `110.4s`** vs TELA `178.4s`（**`1.62×` 高速 / `-38%`**）。濃煙中でも杖が途切れず、ブラインド評価で直接勝利 · [▶ 1080p 原音 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case03_magicians_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 4系統キーフレーム比較を展開（Official / TELA / Xihe-Max / Xihe）</summary>
+<p align="center"><img src="../../assets/demos/case03_magicians_4way_keyframes.jpg" alt="Case 03 4-Way Keyframes" width="100%" /></p>
+</details>
+
+---
+
+## 📊 実測ベンチマークチャート（RTX 5090 速度＆システム指標）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-speed-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-speed-overview-light.svg" />
+    <img src="../../assets/charts/xihe-speed-overview-light.svg" alt="Xihe vs Xihe-Max vs TELA End-to-End Speed Benchmark" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-systems-impact-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-systems-impact-light.svg" />
+    <img src="../../assets/charts/xihe-systems-impact-light.svg" alt="Xihe Bare-Metal Systems Economics" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -225,7 +293,7 @@ flowchart TB
 - **世界の遊休 GPU 保有者／データセンター・スタジオ（VRAM 容量不問）**：今後の**グローバル弾力コンピューティングネットワーク（MiniMax H3 サービスフレームワークへの段階的参加を含む）**への接続申請を受付し、遊休計算資源の収益化を支援；
 - **企業導入および個人向けデスクトップ版アーリーアクセス**：オンプレミス導入、家庭・オフィスの 4060/4080/3060/3090/4090/5090 ハードウェアのワンクリック活用コンサルティング。
 
-> **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)** へ直接メールするか、**[https://v.nat6.net](https://v.nat6.net)** にアクセスするか、本リポジトリの **[GitHub Issue](../../issues)** からご要望・GPU／プラットフォーム情報をお送りください。エンジニアリング／ビジネス担当チームが速やかにご対応します。
+> **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)** へ直接メールするか、**[https://v.nat6.net](https://v.nat6.net)** にアクセスするか、本リポジトリの **[GitHub Issue](https://github.com/ft54482/xihe-engine/issues/new/choose)** からご要望・GPU／プラットフォーム情報をお送りください。エンジニアリング／ビジネス担当チームが速やかにご対応します。
 
 ---
 

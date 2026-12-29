@@ -1,0 +1,42 @@
+name: "🤝 Commercial Licensing / API & Elastic Cloud Partnership"
+description: "Inquire about Xihe bare-metal engine licensing, API platform integration, Serverless GPU scale-to-zero deployment, or custom SM120 optimization."
+title: "[Partnership] "
+labels: ["commercial", "partnership"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest in **Xihe (羲和)**. You may also email **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)** directly for confidential commercial discussions.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Partnership Track / 合作类型
+      options:
+        - "Commercial Engine Licensing (私有化引擎授权)"
+        - "API Platform / Aggregator Integration (API 聚合平台对接)"
+        - "Serverless / Elastic GPU Cloud Platform (弹性算力平台合作)"
+        - "Dedicated Cluster / Custom Kernel Optimization (独占集群与定制算子)"
+        - "Other (其他合作)"
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: Organization / Platform Name (公司或平台名称)
+      placeholder: "e.g., Acme AI Cloud"
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Target GPU Hardware & Scale (目标显卡型号与规模)
+      placeholder: "e.g., 32x RTX 5090 (32GB) / 16x RTX PRO 6000 (96GB) / Serverless GPU pool"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Business Scenario & Contact Info (业务场景与联系方式)
+      placeholder: "Share your expected QPS / monthly volume, SLA requirements, and preferred contact email / WeChat / Telegram."
+    validations:
+      required: true

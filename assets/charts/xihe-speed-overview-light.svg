@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 506" width="1168" height="506" role="img" aria-label="Xihe vs TELA End-to-End Speed Benchmark on Single RTX 5090">
+  <rect width="1168" height="506" rx="12" fill="#FFFDF9" stroke="#DDD6CA" stroke-width="1.2"/>
+  <text x="36" y="44" fill="#9E681B" font-size="12" font-weight="700" letter-spacing="1.8" font-family="ui-monospace,Consolas,monospace">SINGLE RTX 5090 (32GB, SM120) · 1344x768 · SEED=42 · IDENTICAL OFFICIAL PROMPTS</text>
+  <text x="36" y="78" fill="#161513" font-size="26" font-weight="700" font-family="Georgia,serif">End-to-End Latency Breakdown: Xihe vs. Xihe-Max vs. TELA</text>
+  <text x="36" y="104" fill="#787268" font-size="14" font-family="system-ui,-apple-system,Segoe UI,sans-serif">Cumulative runtime across all 3 official benchmark cases (31.8s total synchronized video + native audio)</text>
+  <rect x="942" y="28" width="190" height="54" rx="8" fill="#F4EBD9" stroke="#9E681B" stroke-opacity="0.45"/>
+  <text x="1037" y="54" text-anchor="middle" fill="#9E681B" font-size="24" font-weight="700" font-family="Georgia,serif">1.54x Faster</text>
+  <text x="1037" y="73" text-anchor="middle" fill="#4B4741" font-size="11.5" font-family="ui-monospace,Consolas,monospace">660.4s vs. 1,016.4s (-35%)</text>
+  
+          <text x="36" y="169" fill="#161513" font-size="16" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif">TELA (CLI)</text>
+          <rect x="180" y="148" width="800" height="32" rx="5" fill="#DDD6CA" opacity="0.28"/>
+          <rect x="180.0" y="148" width="40.7" height="32" rx="4" fill="#4A4640"/>
+          <rect x="222.7" y="148" width="693.3" height="32" rx="4" fill="#9B958B"/>
+          <rect x="918.1" y="148" width="23.0" height="32" rx="4" fill="#C2BAB0"/>
+          <rect x="943.1" y="148" width="42.9" height="32" rx="4" fill="#D8D1C7"/>
+          <text x="569.4" y="169" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600" font-family="ui-monospace,Consolas,monospace">DiT 880.9s</text>
+          <text x="998" y="163" fill="#161513" font-size="16" font-weight="700" font-family="ui-monospace,Consolas,monospace">1,016.4s</text>
+          <text x="998" y="180" fill="#787268" font-size="12" font-weight="600" font-family="ui-monospace,Consolas,monospace"></text>
+        
+          <text x="36" y="231" fill="#161513" font-size="16" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif">Xihe-Max</text>
+          <rect x="180" y="210" width="800" height="32" rx="5" fill="#DDD6CA" opacity="0.28"/>
+          <rect x="180.0" y="210" width="17.2" height="32" rx="4" fill="#4A4640"/>
+          <rect x="199.2" y="210" width="712.3" height="32" rx="4" fill="#3A3733"/>
+          <rect x="913.5" y="210" width="33.6" height="32" rx="4" fill="#C2BAB0"/>
+          <rect x="949.2" y="210" width="3.1" height="32" rx="4" fill="#D8D1C7"/>
+          <text x="555.4" y="231" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600" font-family="ui-monospace,Consolas,monospace">DiT 905.0s</text>
+          <text x="998" y="225" fill="#161513" font-size="16" font-weight="700" font-family="ui-monospace,Consolas,monospace">973.6s</text>
+          <text x="998" y="242" fill="#787268" font-size="12" font-weight="600" font-family="ui-monospace,Consolas,monospace">2.36x Encode</text>
+        
+          <text x="36" y="293" fill="#9E681B" font-size="16" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif">Xihe</text>
+          <rect x="180" y="272" width="800" height="32" rx="5" fill="#DDD6CA" opacity="0.28"/>
+          <rect x="180.0" y="272" width="17.0" height="32" rx="4" fill="#4A4640"/>
+          <rect x="199.0" y="272" width="463.0" height="32" rx="4" fill="#9E681B"/>
+          <rect x="664.0" y="272" width="36.6" height="32" rx="4" fill="#C2BAB0"/>
+          <rect x="702.6" y="272" width="3.2" height="32" rx="4" fill="#D8D1C7"/>
+          <text x="430.5" y="293" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600" font-family="ui-monospace,Consolas,monospace">DiT 588.2s</text>
+          <text x="998" y="287" fill="#9E681B" font-size="16" font-weight="700" font-family="ui-monospace,Consolas,monospace">660.4s</text>
+          <text x="998" y="304" fill="#9E681B" font-size="12" font-weight="600" font-family="ui-monospace,Consolas,monospace">1.54x Faster (-35%)</text>
+        
+  <g transform="translate(180, 338)" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#787268">
+    <rect x="0" y="-10" width="11" height="11" rx="2" fill="#4A4640"/><text x="17" y="0">Encode (2.36x faster)</text>
+    <rect x="195" y="-10" width="11" height="11" rx="2" fill="#9E681B"/><text x="212" y="0">DiT Denoising</text>
+    <rect x="335" y="-10" width="11" height="11" rx="2" fill="#C2BAB0"/><text x="352" y="0">VAE Decode</text>
+    <rect x="455" y="-10" width="11" height="11" rx="2" fill="#D8D1C7"/><text x="472" y="0">Cold Start / Mux</text>
+  </g>
+  
+          <rect x="36" y="370" width="352" height="104" rx="8" fill="#F9F6EF" stroke="#DDD6CA"/>
+          <text x="54" y="397" fill="#161513" font-size="14" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif">01 · 15.1s Ref2VA</text>
+          <text x="370" y="397" text-anchor="end" fill="#9E681B" font-size="13" font-weight="700" font-family="ui-monospace,Consolas,monospace">1.50x (-33%)</text>
+          <text x="54" y="428" fill="#787268" font-size="13" font-family="ui-monospace,Consolas,monospace">TELA 505.6s  -&gt;</text>
+          <text x="188" y="428" fill="#9E681B" font-size="20" font-weight="700" font-family="ui-monospace,Consolas,monospace">337.2s</text>
+          <text x="54" y="455" fill="#4B4741" font-size="12.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif">168.4s saved · Resident RAM 1.4 GiB</text>
+        
+          <rect x="408" y="370" width="352" height="104" rx="8" fill="#F9F6EF" stroke="#DDD6CA"/>
+          <text x="426" y="397" fill="#161513" font-size="14" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif">02 · 10.1s Ref2VA</text>
+          <text x="742" y="397" text-anchor="end" fill="#9E681B" font-size="13" font-weight="700" font-family="ui-monospace,Consolas,monospace">1.56x (-36%)</text>
+          <text x="426" y="428" fill="#787268" font-size="13" font-family="ui-monospace,Consolas,monospace">TELA 332.4s  -&gt;</text>
+          <text x="560" y="428" fill="#9E681B" font-size="20" font-weight="700" font-family="ui-monospace,Consolas,monospace">212.8s</text>
+          <text x="426" y="455" fill="#4B4741" font-size="12.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif">-1.0 dBTP clean audio · Resident RAM 1.4 GiB</text>
+        
+          <rect x="780" y="370" width="352" height="104" rx="8" fill="#F9F6EF" stroke="#DDD6CA"/>
+          <text x="798" y="397" fill="#161513" font-size="14" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif">03 · 6.6s I2VA</text>
+          <text x="1114" y="397" text-anchor="end" fill="#9E681B" font-size="13" font-weight="700" font-family="ui-monospace,Consolas,monospace">1.62x (-38%)</text>
+          <text x="798" y="428" fill="#787268" font-size="13" font-family="ui-monospace,Consolas,monospace">TELA 178.4s  -&gt;</text>
+          <text x="932" y="428" fill="#9E681B" font-size="20" font-weight="700" font-family="ui-monospace,Consolas,monospace">110.4s</text>
+          <text x="798" y="455" fill="#4B4741" font-size="12.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif">Blind eval winner · Resident RAM 1.4 GiB</text>
+        
+</svg>

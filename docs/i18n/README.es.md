@@ -14,17 +14,18 @@
 </p>
 
 <p align="center">
-  <a href="https://v.nat6.net"><img src="https://img.shields.io/badge/Official%20Site-v.nat6.net-FF6B00?style=for-the-badge" alt="Sitio oficial de 9hao Orange / OrangePro (9号橙子) v.nat6.net" /></a>
-  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-10B981?style=for-the-badge" alt="Contacto comercial y red de GPU yuxiang.han@gmail.com" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Cold%20Start-4.5%C3%97%20Faster%20(~20s)-2563EB?style=for-the-badge" alt="Arranque en frío 4.5× más rápido (~20 s)" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25-7C3AED?style=for-the-badge" alt="Memoria host reducida entre 95% y 97%" /></a>
+  <a href="https://v.nat6.net/?lang=en#showcase"><img src="https://img.shields.io/badge/Live%203--Way%20Showcase-v.nat6.net-B87D23?style=for-the-badge" alt="Live Showcase v.nat6.net" /></a>
+  <a href="https://v.nat6.net/studio"><img src="https://img.shields.io/badge/9Hao%20Online%20Workbench-Open%20Studio-161513?style=for-the-badge" alt="9Hao Online Studio" /></a>
+  <a href="https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase"><img src="https://img.shields.io/badge/1080p%20Audio%20MP4-Showcase%20Release-272522?style=for-the-badge" alt="Showcase Release MP4" /></a>
+  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-161513?style=for-the-badge" alt="Email yuxiang.han@gmail.com" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Engine-Pure%20C%2B%2B20%20%2F%20CUDA-00599C?style=flat-square&logo=cplusplus" alt="C++20 / CUDA puro" />
-  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20Zero%20JIT-111827?style=flat-square" alt="Cero Python, cero PyTorch, cero JIT" />
-  <img src="https://img.shields.io/badge/Codebase-265K%2B%20LOC%20%7C%20Test%20Ratio%201.06%3A1-4F46E5?style=flat-square" alt="265K+ líneas de código y ratio de pruebas 1.06:1" />
-  <img src="https://img.shields.io/badge/Hardware-PRO%206000%20%7C%205090%20%E2%86%92%204090%2F4080%2F3090%2F4060%2F3060%20%2B%20Desktop-76B900?style=flat-square&logo=nvidia" alt="Hoja de ruta de hardware y edición de escritorio" />
+  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-265K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 265K+ LOC" />
+  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20PTX%3D0-272522?style=flat-square" alt="Zero Python Zero PyTorch PTX=0" />
+  <img src="https://img.shields.io/badge/Single%20RTX%205090-1.54%C3%97%20vs%20TELA-B87D23?style=flat-square" alt="1.54x vs TELA" />
+  <img src="https://img.shields.io/badge/Cloud%20Cold%20Start-4.5%C3%97%20(~20s)-272522?style=flat-square" alt="4.5x Cold Start" />
+  <img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25%20(~1.2%20GB)-161513?style=flat-square" alt="Host RAM" />
 </p>
 
 ---
@@ -35,6 +36,73 @@
 > - **265,000+ líneas de C++20 / CUDA de desarrollo propio** — incluidas **75,000+ líneas de kernels GPU nativos reescritos por completo** y **137,000+ líneas de suites de verificación automatizadas y de paridad capa por capa** (relación pruebas/código `1.06 : 1`) — con **cero Python, cero PyTorch, cero frameworks ML de código abierto y cero JIT en tiempo de ejecución**;
 > - **Avances a nivel de sistema**: **arranque en frío elástico 4.5× más rápido (`~90 s → ~20 s`)**, **RAM del host reducida entre `95%–97%` (hasta `~1.2 GB`)** y **barreras de hardware drásticamente más bajas** (generación conjunta audio-video 15s 768p en una sola GPU de consumo de 32 GB, ampliándose a RTX 4090 / 4080 / 3090 / 4060 / 3060), habilitando **apagado elástico agresivo** y **rentabilidad API multinivel**;
 > - **Enfoque de mercado (To B con comercialización profunda + API para desarrolladores y usuarios finales)**: diseñado para **licencias comerciales de motor, integración en plataformas elásticas y personalización empresarial a medida**, mientras atiende a **desarrolladores y usuarios finales** con API de alto valor a través de **[9hao Orange (v.nat6.net)](https://v.nat6.net)** y nuestro próximo ecosistema de escritorio personal en un clic (*vitrina pública de capacidades: el código fuente del núcleo es propietario y no se publica aquí*).
+
+---
+
+## 🎬 Comparaciones de video sincronizadas de 3 vías (RTX 5090 única)
+
+> Todos los casos se ejecutaron en la **misma GPU NVIDIA RTX 5090 (32 GB, `sm_120`)** con imágenes de referencia oficiales, `1344×768`, `seed=42` y prompts idénticos. Izquierda: MiniMax H3 Oficial (2K) · Centro: TELA CLI · Derecha: **Motor Xihe C++20 / CUDA**.
+>
+> 🔊 **[Comparar audio nativo a ciegas y alternar Xihe-Max en v.nat6.net](https://v.nat6.net/?lang=en#showcase)** · 📥 **[Descargar MP4 1080p con audio nativo (`v1.9.16-showcase`)](https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase)**
+
+### Caso 01 · Menú UI de Juego y Carrera (`15.1s · Ref2VA · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=en#showcase"><img src="../../assets/demos/case01_game_ui_3way.webp" alt="Case 01 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `337.2s`** vs TELA `505.6s` (**`1.50×` más rápido / `-33%`, 168.4 s ahorrados**), `CONFIRM CONFIG` y partículas nítidas, audio `-14.7 LUFS` sin recorte · [▶ MP4 1080p con audio](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case01_game_ui_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 Ver cuadrícula de fotogramas clave de 4 vías (Official / TELA / Xihe-Max / Xihe)</summary>
+<p align="center"><img src="../../assets/demos/case01_game_ui_4way_keyframes.jpg" alt="Case 01 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### Caso 02 · Videoclip Trap Detectives (`10.1s · Ref2VA · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=en#showcase"><img src="../../assets/demos/case02_trap_mv_3way.webp" alt="Case 02 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `212.8s`** vs TELA `332.4s` (**`1.56×` más rápido / `-36%`**), texto `BROTHERS` preciso y audio broadcast **`-1.0 dBTP` sin clipping** · [▶ MP4 1080p con audio](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case02_trap_mv_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 Ver cuadrícula de fotogramas clave de 4 vías (Official / TELA / Xihe-Max / Xihe)</summary>
+<p align="center"><img src="../../assets/demos/case02_trap_mv_4way_keyframes.jpg" alt="Case 02 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### Caso 03 · Intercambio de Magos en Escena (`6.6s · I2VA · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=en#showcase"><img src="../../assets/demos/case03_magicians_3way.webp" alt="Case 03 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `110.4s`** vs TELA `178.4s` (**`1.62×` más rápido / `-38%`**), varitas continuas en el humo y ganador en evaluación a ciegas · [▶ MP4 1080p con audio](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case03_magicians_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 Ver cuadrícula de fotogramas clave de 4 vías (Official / TELA / Xihe-Max / Xihe)</summary>
+<p align="center"><img src="../../assets/demos/case03_magicians_4way_keyframes.jpg" alt="Case 03 4-Way Keyframes" width="100%" /></p>
+</details>
+
+---
+
+## 📊 Gráficos de rendimiento verificado (RTX 5090 y sistema)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-speed-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-speed-overview-light.svg" />
+    <img src="../../assets/charts/xihe-speed-overview-light.svg" alt="Xihe vs Xihe-Max vs TELA End-to-End Speed Benchmark" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-systems-impact-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-systems-impact-light.svg" />
+    <img src="../../assets/charts/xihe-systems-impact-light.svg" alt="Xihe Bare-Metal Systems Economics" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -225,7 +293,7 @@ Le invitamos a contactar con nosotros si su organización encaja en alguno de es
 - **Titulares globales de GPUs ociosas / centros de datos y estudios (cualquier tamaño de VRAM)**: solicitud de conexión a nuestra futura **red global de cómputo elástico (incluida la participación por niveles en el marco de servicios completo de MiniMax H3)** para monetizar capacidad ociosa;
 - **Equipos de I+D empresariales y usuarios de acceso anticipado a la futura Xihe Personal Desktop Edition**: despliegue privado, consultoría para aprovechar con un clic hardware doméstico o de oficina 4060/4080/3060/3090/4090/5090.
 
-> Escríbanos directamente a **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**, visite **[https://v.nat6.net](https://v.nat6.net)** o abra un **[GitHub Issue](../../issues)** en este repositorio con su necesidad de colaboración e información de GPU/plataforma; nuestro equipo de ingeniería y negocio responderá lo antes posible.
+> Escríbanos directamente a **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**, visite **[https://v.nat6.net](https://v.nat6.net)** o abra un **[GitHub Issue](https://github.com/ft54482/xihe-engine/issues/new/choose)** en este repositorio con su necesidad de colaboración e información de GPU/plataforma; nuestro equipo de ingeniería y negocio responderá lo antes posible.
 
 ---
 

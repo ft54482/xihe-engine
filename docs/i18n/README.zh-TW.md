@@ -14,17 +14,18 @@
 </p>
 
 <p align="center">
-  <a href="https://v.nat6.net"><img src="https://img.shields.io/badge/Official%20Site-v.nat6.net-FF6B00?style=for-the-badge" alt="9號橙子（9hao Orange / OrangePro）官網 v.nat6.net" /></a>
-  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-10B981?style=for-the-badge" alt="商務與算力合作 yuxiang.han@gmail.com" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Cold%20Start-4.5%C3%97%20Faster%20(~20s)-2563EB?style=for-the-badge" alt="冷啟動速度提升 4.5 倍（約 20 秒）" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25-7C3AED?style=for-the-badge" alt="主機記憶體直降 95% 至 97%" /></a>
+  <a href="https://v.nat6.net/#showcase"><img src="https://img.shields.io/badge/Live%203--Way%20Showcase-v.nat6.net-B87D23?style=for-the-badge" alt="Live Showcase v.nat6.net" /></a>
+  <a href="https://v.nat6.net/studio"><img src="https://img.shields.io/badge/9Hao%20Online%20Workbench-Open%20Studio-161513?style=for-the-badge" alt="9Hao Online Studio" /></a>
+  <a href="https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase"><img src="https://img.shields.io/badge/1080p%20Audio%20MP4-Showcase%20Release-272522?style=for-the-badge" alt="Showcase Release MP4" /></a>
+  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-161513?style=for-the-badge" alt="Email yuxiang.han@gmail.com" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Engine-Pure%20C%2B%2B20%20%2F%20CUDA-00599C?style=flat-square&logo=cplusplus" alt="純 C++20 / CUDA" />
-  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20Zero%20JIT-111827?style=flat-square" alt="零 Python、零 PyTorch、零 JIT" />
-  <img src="https://img.shields.io/badge/Codebase-265K%2B%20LOC%20%7C%20Test%20Ratio%201.06%3A1-4F46E5?style=flat-square" alt="265K+ 行程式碼與 1.06:1 測試比" />
-  <img src="https://img.shields.io/badge/Hardware-PRO%206000%20%7C%205090%20%E2%86%92%204090%2F4080%2F3090%2F4060%2F3060%20%2B%20Desktop-76B900?style=flat-square&logo=nvidia" alt="硬體與桌面版路線圖" />
+  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-265K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 265K+ LOC" />
+  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20PTX%3D0-272522?style=flat-square" alt="Zero Python Zero PyTorch PTX=0" />
+  <img src="https://img.shields.io/badge/Single%20RTX%205090-1.54%C3%97%20vs%20TELA-B87D23?style=flat-square" alt="1.54x vs TELA" />
+  <img src="https://img.shields.io/badge/Cloud%20Cold%20Start-4.5%C3%97%20(~20s)-272522?style=flat-square" alt="4.5x Cold Start" />
+  <img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25%20(~1.2%20GB)-161513?style=flat-square" alt="Host RAM" />
 </p>
 
 ---
@@ -35,6 +36,73 @@
 > - **265,000+ 行純自研 C++20 / CUDA**（含 **75,000+ 行完全重寫的原生 GPU 算子庫** + **137,000+ 行自動化與逐層對照測試程式碼**，測研比 `1.06 : 1`），**零 Python、零 PyTorch、零開源深度學習框架依賴、零執行期 JIT**；
 > - **系統級底層革新**：**4.5× 彈性極速冷啟動（`~90s → ~20s`）**、**主機常駐記憶體暴降 `95%–97%`（壓至 `~1.2 GB`）**、**硬體依賴門檻斷崖式下探**（32 GB 消費級單卡穩跑 15 秒全解析度音畫聯合生成，持續向 4090 / 4080 / 3090 / 4060 / 3060 演進），讓 **激進彈性關機** 與 **多梯度 API 獲利模式** 真正落地；
 > - **業務定位（To B 深度商業客製化 + C 端／開發者 API）**：面向 **B 端彈性算力平台、API 服務商與企業客戶**提供底層引擎商業授權與深度商業化客製合作；面向 **C 端用戶與開發者**透過 **[9號橙子（v.nat6.net）](https://v.nat6.net)** 提供高性價比 API 服務與未來的個人桌面端一鍵部署生態（本儲存庫為公開能力與商業合作展示頁，**不公開引擎核心原始碼**）。
+
+---
+
+## 🎬 實機三路同步影片對比（單卡 RTX 5090）
+
+> 全部樣例均在 **同一張單卡 NVIDIA RTX 5090（32 GB, `sm_120`）** 上以官方原圖、`1344×768`、`seed=42` 與完全一致的提示詞端到端實測。左：MiniMax H3 官方（2K）· 中：TELA CLI · 右：**Xihe 原生 C++20 / CUDA 引擎**。
+>
+> 🔊 **[前往 v.nat6.net 線上三路原聲盲聽與 Xihe-Max 切換](https://v.nat6.net/#showcase)** · 📥 **[下載 1080p 原聲三路對比 MP4 (`v1.9.16-showcase`)](https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase)**
+
+### 樣例 01 · 遊戲 UI 換裝跑圖（`15.1s · Ref2VA · 1344×768`）
+
+<p align="center">
+  <a href="https://v.nat6.net/#showcase"><img src="../../assets/demos/case01_game_ui_3way.webp" alt="Case 01 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `337.2s`** vs TELA `505.6s`（**提速 `1.50×` / `-33%`，直省 168.4s**），完整保留 `CONFIRM CONFIG` 與粒子消散，原聲 `-14.7 LUFS` 無削波 · [▶ 1080p 原聲 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case01_game_ui_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 展開查看四路關鍵幀精查圖（Official / TELA / Xihe-Max / Xihe）</summary>
+<p align="center"><img src="../../assets/demos/case01_game_ui_4way_keyframes.jpg" alt="Case 01 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### 樣例 02 · 地下 Trap 偵探 MV（`10.1s · Ref2VA · 1344×768`）
+
+<p align="center">
+  <a href="https://v.nat6.net/#showcase"><img src="../../assets/demos/case02_trap_mv_3way.webp" alt="Case 02 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `212.8s`** vs TELA `332.4s`（**提速 `1.56×` / `-36%`**），英文大字 `BROTHERS` 銳利無錯拼，廣播級 **`-1.0 dBTP` 零削波**（TELA `0.00 dBTP` 削波）· [▶ 1080p 原聲 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case02_trap_mv_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 展開查看四路關鍵幀精查圖（Official / TELA / Xihe-Max / Xihe）</summary>
+<p align="center"><img src="../../assets/demos/case02_trap_mv_4way_keyframes.jpg" alt="Case 02 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### 樣例 03 · 雙魔術師舞台互換（`6.6s · I2VA · 1344×768`）
+
+<p align="center">
+  <a href="https://v.nat6.net/#showcase"><img src="../../assets/demos/case03_magicians_3way.webp" alt="Case 03 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `110.4s`** vs TELA `178.4s`（**提速 `1.62×` / `-38%`**），煙霧濃密、魔杖連續不消失，雙盲評審直接勝出 · [▶ 1080p 原聲 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case03_magicians_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 展開查看四路關鍵幀精查圖（Official / TELA / Xihe-Max / Xihe）</summary>
+<p align="center"><img src="../../assets/demos/case03_magicians_4way_keyframes.jpg" alt="Case 03 4-Way Keyframes" width="100%" /></p>
+</details>
+
+---
+
+## 📊 實測性能圖表（RTX 5090 端到端速度與系統級突破）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-speed-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-speed-overview-light.svg" />
+    <img src="../../assets/charts/xihe-speed-overview-light.svg" alt="Xihe vs Xihe-Max vs TELA End-to-End Speed Benchmark" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-systems-impact-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-systems-impact-light.svg" />
+    <img src="../../assets/charts/xihe-systems-impact-light.svg" alt="Xihe Bare-Metal Systems Economics" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -225,7 +293,7 @@ flowchart TB
 - **全球閒置顯示卡持有者／機房與工作室（不限顯示記憶體大小）**：申請接入我們未來的**全球化彈性算力網路（含 MiniMax H3 整體服務框架分級接入）**，活化閒置算力變現；
 - **企業研發團隊與未來 C 端個人桌面版搶先體驗用戶**：私有化部署、家用／辦公 4060/4080/3060/4090/5090 硬體一鍵利用諮詢。
 
-> 請直接寄信至 **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**、造訪 **[https://v.nat6.net](https://v.nat6.net)**，或在本儲存庫提交 **[GitHub Issue](../../issues)** 留下您的合作需求與顯示卡／平台資訊，我們的工程與商務團隊將第一時間回應。
+> 請直接寄信至 **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**、造訪 **[https://v.nat6.net](https://v.nat6.net)**，或在本儲存庫提交 **[GitHub Issue](https://github.com/ft54482/xihe-engine/issues/new/choose)** 留下您的合作需求與顯示卡／平台資訊，我們的工程與商務團隊將第一時間回應。
 
 ---
 

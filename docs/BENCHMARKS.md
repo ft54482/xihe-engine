@@ -1,10 +1,51 @@
 # 真机实测数据与验证体系 | Verified Hardware Benchmarks & Quality Discipline
 
-> **官方主页 / Official Portal**：**[https://v.nat6.net](https://v.nat6.net)** · [返回中文主页](../README.md) · [English README](./i18n/README.en.md)
+> **官方主页 & 在线三路盲听 / Official Portal & Interactive 3-Way Showcase**：**[https://v.nat6.net/#showcase](https://v.nat6.net/#showcase)**
+> **1080p 原声三路对比合辑 / Full-HD Audio MP4 Release**：**[v1.9.16-showcase](https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase)**
+> **返回主页 / Back**：[简体中文 README](../README.md) · [English README](./i18n/README.en.md) · [商业合作指南](./COMMERCIAL.md)
 
 ---
 
-## 一、实测口径与真实性承诺（中文）
+## 一、单卡 RTX 5090 (32 GB) 端到端速度实测（Xihe vs Xihe-Max vs TELA）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/xihe-speed-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../assets/charts/xihe-speed-overview-light.svg" />
+    <img src="../assets/charts/xihe-speed-overview-light.svg" alt="Xihe vs Xihe-Max vs TELA End-to-End Speed Benchmark on Single RTX 5090" width="100%" />
+  </picture>
+</p>
+
+> 测试环境：单机单卡 NVIDIA RTX 5090 (32 GB, `sm_120`) · `1344×768` · `seed=42` · 官方原图与提示词。Xihe 为常驻服务（稳态 `1.4 GiB` 主机内存），TELA 为官方预编译 CLI。
+
+| 样例 | 引擎 | 端到端总耗时 | Encode | DiT 去噪 | VAE 解码 | 峰值显存 | 常驻主机内存 | 音频峰值 / 响度 | 对比视频 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **01 · 15.1s** (`362f · Ref2VA`) | TELA | `505.6s` | `18.0s` | `455.2s` | `12.8s` | `27.7 GiB` | `5.3 GiB` | `-25.7 LUFS` | [MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case01_game_ui_3way_official_tela_xihe.mp4) |
+| | **Xihe-Max** | `501.8s` | `7.5s` | `473.2s` | `19.8s` | `27.9 GiB` | `1.4 GiB` | `-1.7 dBTP` | |
+| | **Xihe** | **`337.2s` (`-33%`)** | **`7.4s`** | **`305.3s`** | `23.2s` | `27.9 GiB` | **`1.4 GiB`** | **`-1.7 dBTP`** | |
+| **02 · 10.1s** (`243f · Ref2VA`) | TELA | `332.4s` | `17.9s` | `293.6s` | `9.0s` | `25.6 GiB` | `5.2 GiB` | `0.00 dBTP` 削波 | [MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case02_trap_mv_3way_official_tela_xihe.mp4) |
+| | **Xihe-Max** | **`313.2s` (`-5.8%`)** | `8.2s` | **`290.3s`** | `13.5s` | `26.6 GiB` | `1.4 GiB` | **`-1.3 dBTP`** | |
+| | **Xihe** | **`212.8s` (`-36%`)** | **`8.3s`** | **`188.8s`** | `14.1s` | `26.6 GiB` | **`1.4 GiB`** | **`-1.0 dBTP`** | |
+| **03 · 6.6s** (`158f · I2VA`) | TELA | `178.4s` | `15.9s` | `132.0s` | `7.4s` | `24.4 GiB` | `4.3 GiB` | `-11.6 dBTP` | [MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case03_magicians_3way_official_tela_xihe.mp4) |
+| | **Xihe-Max** | **`158.6s` (`-11%`)** | `6.3s` | `141.4s` | `9.5s` | `26.6 GiB` | `1.4 GiB` | `-18.8 dBTP` | |
+| | **Xihe** | **`110.4s` (`-38%`)** | **`5.9s`** | **`94.1s`** | `9.2s` | `26.6 GiB` | **`1.4 GiB`** | `-18.7 dBTP` | |
+| **三题合计（31.8s）** | TELA | `1,016.4s` | `51.8s` | `880.9s` | `29.3s` | `27.7 GiB` | `5.3 GiB` | 含削波/偏闷 | [在线盲听](https://v.nat6.net/#showcase) |
+| | **Xihe-Max** | **`973.6s`** | `21.9s` | `905.0s` | `42.7s` | `27.9 GiB` | **`1.4 GiB`** | 广播级零削波 | |
+| | **Xihe** | **`660.4s` (`1.54×`)** | **`21.6s` (`2.36×`)** | **`588.2s`** | `46.4s` | `27.9 GiB` | **`1.4 GiB`** | **广播级零削波** | |
+
+---
+
+## 二、系统级冷启动、内存与跨卡全规格实测
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/xihe-systems-impact-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../assets/charts/xihe-systems-impact-light.svg" />
+    <img src="../assets/charts/xihe-systems-impact-light.svg" alt="Xihe Bare-Metal Systems Economics" width="100%" />
+  </picture>
+</p>
+
+### 1. 实测口径与真实性承诺
 
 本页面公开的全部性能数据均满足以下四项硬性口径：
 1. **100% 真实硅片端到端实测**：全部采集自真实生产级 NVIDIA Blackwell GPU（RTX 5090 32 GB 与 RTX PRO 6000 96 GB），绝非模拟估算或局部算子拼凑外推；
@@ -12,7 +53,7 @@
 3. **严格过检后才入账**：任何加速版本只有在通过「客观信号体检 + 原生多模态音画联合盲审 + 原像素裁切亲看 + 硬件安全无错」四层门禁后，其成绩才会记入正式战绩；
 4. **保密边界声明**：为保护核心知识产权，本页仅披露端到端与系统级可验证实测结果，不公开内部内核源码、具体超参数或配置配方。
 
-### 1. 弹性冷启动与宿主机内存瘦身实测
+### 2. 弹性冷启动与宿主机内存瘦身实测
 
 | 测试维度 | 传统内存映射基线 | 羲和（Xihe）原生引擎 | 实测提升 | 商业意义 |
 |---|---:|---:|---|---|
@@ -21,34 +62,25 @@
 | **32 GB 卡节点宿主机常驻内存 (`VmRSS`)** | `~25.1 GB` | **`~1.21 GB`** | **`−95.2%`** | 彻底消除宿主机内存瓶颈 |
 | **96 GB 卡节点宿主机常驻内存 (`VmRSS`)** | `~31.8 GB` | **`~0.97 GB`** | **`−97.0%`** | 单机多卡部署不再受限大内存机型 |
 
-### 2. 端到端音视频联合生成实测（RTX 5090 32 GB vs RTX PRO 6000 96 GB）
+### 3. 跨卡全规格音视频联合生成实测（RTX 5090 32 GB vs RTX PRO 6000 96 GB）
 
 | 生产级真实负载 | 早期稠密 / PyTorch 基线 | RTX 5090 (32 GB) | RTX PRO 6000 (96 GB) | 关键工程特征 |
 |---|---:|---:|---:|---|
-| **15 秒 768P 多图+多音频参考（满精算）** | `~1,962 s` / `~670 s` | **`460 s`** 核心生成（32 GB 零 OOM） | **`493.7 s`** 端到端完整成片 | 较早期基线 **`4.26×`**，较 PyTorch **`1.36×`** |
-| **5 秒 480P 音画联合（旗舰满精算档）** | `~48.1 s` | **`37.3–41.6 s`** | **`31.4 s`** | 零跳步精确基线，跨节点一致 |
-| **5 秒 480P 音画联合（弹性加速档）** | `~39–42 s` | **`27.7–28.7 s`**（**`−27% ~ −31%`**） | 支持按单实时隔离 | 零新增显存、零额外权重、不重训 |
-| **5 秒 768P 音画联合（满精算）** | 32 GB 极易显存溢出 | 32 GB 稳跑（峰值 `≤ 26.8 GB`） | **`85.8–88.9 s`** | 全链路显存常驻，极低 PCIe 传输 |
-| **5 秒 2K 超清音画联合（满精算）** | 32 GB 极易显存溢出 | 32 GB 全程稳跑 | **`155.0–159.0 s`** | 原生超分闭环，杜绝高分辨率网格伪影 |
-
-### 3. 工程质量与持续迭代深度
-
-- **代码与测试规模**：超过 **265,000 行**纯 C++20/CUDA 自研代码，自动化单元测试、数值对照与故障注入代码超 **137,000 行**（**测研比 `1.06 : 1`**）。
-- **逐代演进验证**：经历十余个主要生产版本持续打磨，从底层内存布局、算子融合、稀疏注意力到冷启动 I/O 逐层对照调优，累计在真实 GPU 上完成 **70+ 项** 系统性实证证伪记录。
-- **硬件安全红线**：全线生产二进制满足零运行时 PTX JIT、零 CUDA 寄存器本地栈溢出、零内存越界错误与零线程数据竞态。
+| **15 秒 768P 多图+多音频参考（全精档）** | `~1,962 s` / `~670 s` | **`460 s`** 核心生成（32 GB 零 OOM） | **`493.7 s`** 端到端完整成片 | 较早期基线 **`4.26×`**，较 PyTorch **`1.36×`** |
+| **5 秒 480P 音画联合（Xihe-Max 全精档）** | `~48.1 s` | **`37.3–41.6 s`** | **`31.4 s`** | 旗舰精确基线，跨节点逐字节一致 |
+| **5 秒 480P 音画联合（Xihe 弹性加速档）** | `~39–42 s` | **`27.7–28.7 s`**（**`−27% ~ −31%`**） | 支持按单实时隔离 | 零新增显存、零额外权重、不重训 |
+| **5 秒 768P 音画联合（全精档）** | 32 GB 极易显存溢出 | 32 GB 稳跑（峰值 `≤ 26.8 GB`） | **`85.8–88.9 s`** | 全链路显存常驻，极低 PCIe 传输 |
+| **5 秒 2K 超清音画联合（全精档）** | 32 GB 极易显存溢出 | 32 GB 全程稳跑 | **`155.0–159.0 s`** | 原生超分闭环，杜绝高分辨率网格伪影 |
 
 ---
 
-## II. Verified Hardware Summary (English)
+## III. Verified Hardware Summary (English)
 
 All performance figures reported in this showcase are measured end-to-end on real NVIDIA Blackwell silicon (**RTX 5090 32 GB** and **RTX PRO 6000 96 GB**) after passing deterministic reproducibility checks and a 4-layer commercial audiovisual quality gate:
 
-- **Elastic Cold Warmup**: **~90 s → ~20 s (`4.5×` speedup)** over distributed cloud storage; **`2.05×`** single-card container storage speedup — directly enabling aggressive scale-to-zero GPU power policies.
-- **Host RAM Slimming**: Resident `VmRSS` cut from **25–32 GB down to ~1.0–1.2 GB (`−95%` to `−97%`)**, removing expensive high-RAM host server requirements.
-- **End-to-End Multimodal Throughput**:
-  - **15s 768p multi-reference joint A/V (full precision)**: **`4.26×`** faster than early dense baselines and **`1.36×`** faster than traditional PyTorch stacks — running cleanly inside a **single 32 GB GPU** with zero OOM, and completing end-to-end in **493.7 s** on 96 GB nodes.
-  - **5s 480p joint A/V**: **31.4 s** (96 GB flagship) / **37–41 s** (32 GB full precision) / **~28 s** (32 GB elastic accelerated lane, **27%–31% faster** with zero extra VRAM or weights, strictly isolated per request).
-  - **5s 768p / 2K**: **~86 s** (768p) and **~155 s** (2K) end-to-end on 96 GB nodes; full resolution coverage inside **≤ 26.8 GB** peak VRAM on 32 GB cards.
-- **Engineering Scale**: **265,000+ LOC** clean-room C++20/CUDA with **137,000+ LOC** of automated tests (**`1.06 : 1` test-to-source ratio**), **70+ empirical silicon falsifications**, zero runtime PTX JIT, zero register spill, and zero sanitizer errors.
+- **Head-to-Head vs. TELA on Single RTX 5090**: **660.4 s vs. 1,016.4 s (`1.54×` faster, `-35%` latency)** across all 3 official benchmark workloads, **`2.36×` faster encoding**, **`1.4 GiB`** steady host RAM, and broadcast-safe **`-1.0 dBTP`** zero-clipping audio.
+- **Elastic Cold Warmup**: **~90 s → ~20 s (`4.5×` speedup)** over distributed cloud storage; **`2.05×`** single-card container storage speedup — enabling aggressive scale-to-zero GPU power policies.
+- **Host RAM Slimming**: Resident `VmRSS` cut from **25–32 GB down to ~1.0–1.2 GB (`−95%` to `−97%`)**.
+- **Engineering Scale**: **265,000+ LOC** clean-room C++20/CUDA with **137,000+ LOC** of automated tests (**`1.06 : 1`** test-to-source ratio), **70+ empirical silicon falsifications**, zero runtime PTX JIT, zero register spill, and zero sanitizer errors.
 
-For commercial licensing, evaluation access, or API platform integration, visit **[https://v.nat6.net](https://v.nat6.net)** or read [COMMERCIAL.md](./COMMERCIAL.md).
+For commercial licensing, API integration, or idle-GPU onboarding, visit **[https://v.nat6.net](https://v.nat6.net)** or read [COMMERCIAL.md](./COMMERCIAL.md).

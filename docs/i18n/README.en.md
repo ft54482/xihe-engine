@@ -14,60 +14,192 @@
 </p>
 
 <p align="center">
-  <a href="https://v.nat6.net"><img src="https://img.shields.io/badge/Official%20Site-v.nat6.net-FF6B00?style=for-the-badge" alt="Official Site v.nat6.net" /></a>
-  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-10B981?style=for-the-badge" alt="Email yuxiang.han@gmail.com" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Cold%20Start-4.5%C3%97%20Faster%20(~20s)-2563EB?style=for-the-badge" alt="4.5x Cold Start" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25-7C3AED?style=for-the-badge" alt="Host RAM Reduction" /></a>
+  <a href="https://v.nat6.net/?lang=en#showcase"><img src="https://img.shields.io/badge/Live%203--Way%20Showcase-v.nat6.net-B87D23?style=for-the-badge" alt="Live Showcase v.nat6.net" /></a>
+  <a href="https://v.nat6.net/studio"><img src="https://img.shields.io/badge/9Hao%20Online%20Workbench-Open%20Studio-161513?style=for-the-badge" alt="9Hao Online Studio" /></a>
+  <a href="https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase"><img src="https://img.shields.io/badge/1080p%20Audio%20MP4-Showcase%20Release-272522?style=for-the-badge" alt="Showcase Release MP4" /></a>
+  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-161513?style=for-the-badge" alt="Email yuxiang.han@gmail.com" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Engine-Pure%20C%2B%2B20%20%2F%20CUDA-00599C?style=flat-square&logo=cplusplus" alt="Pure C++20 CUDA" />
-  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20Zero%20JIT-111827?style=flat-square" alt="Zero Python Zero JIT" />
-  <img src="https://img.shields.io/badge/Codebase-265K%2B%20LOC%20%7C%20Test%20Ratio%201.06%3A1-4F46E5?style=flat-square" alt="265K+ LOC" />
-  <img src="https://img.shields.io/badge/Hardware-PRO%206000%20%7C%205090%20%E2%86%92%204090%2F4080%2F3090%2F4060%2F3060%20%2B%20Desktop-76B900?style=flat-square&logo=nvidia" alt="Hardware & Desktop Roadmap" />
+  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-265K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 265K+ LOC" />
+  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20PTX%3D0-272522?style=flat-square" alt="Zero Python Zero PyTorch PTX=0" />
+  <img src="https://img.shields.io/badge/Single%20RTX%205090-1.54%C3%97%20vs%20TELA-B87D23?style=flat-square" alt="1.54x vs TELA" />
+  <img src="https://img.shields.io/badge/Cloud%20Cold%20Start-4.5%C3%97%20(~20s)-272522?style=flat-square" alt="4.5x Cold Start" />
+  <img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25%20(~1.2%20GB)-161513?style=flat-square" alt="Host RAM -95% to -97%" />
+  <img src="https://img.shields.io/badge/Test%20Ratio-1.06%20%3A%201%20%7C%2070%2B%20Falsifications-272522?style=flat-square" alt="Test Ratio 1.06:1" />
+</p>
+
+<p align="center">
+  <a href="#-live-3-way-synchronized-video-comparisons-single-rtx-5090">🎬 Video Comparisons</a> ·
+  <a href="#-verified-benchmarks--charts">📊 Benchmarks</a> ·
+  <a href="#-bare-metal-rebuild-vs-surface-optimizations">⚔️ Bare-Metal vs. Surface</a> ·
+  <a href="#-commercial-flywheels--business-models">💡 Economics</a> ·
+  <a href="#-six-first-principles-architectural-pillars">🏗️ Architecture</a> ·
+  <a href="#-4-layer-commercial-quality-gate">🛡️ QA Gate</a> ·
+  <a href="#-commercial-licensing-idle-gpu-network--contact">🤝 Partner With Us</a>
 </p>
 
 ---
 
-> **Xihe (羲和)** — named after the ancient Solar Charioteer in the *Shan Hai Jing* (*Classic of Mountains and Seas*) who governs light and time (*Drive the Sun. Weave Light & Time.*) — is a **bare-metal C++20 / CUDA native multimodal audio-video inference engine** rewritten from scratch with rigorous layer-by-layer parity by **[9hao Orange (OrangePro)](https://v.nat6.net)**.
+> **Xihe (羲和)** — named after the ancient Solar Charioteer in the *Shan Hai Jing* who governs light and time (*Drive the Sun. Weave Light & Time.*) — is a **clean-room, bare-metal C++20 / CUDA native multimodal audio-video inference engine** built from scratch by **[9hao Orange (OrangePro)](https://v.nat6.net/?lang=en)**.
 >
-> **What Immediately Sets Xihe Apart From Every Framework Wrapper**:
-> - **265,000+ LOC of clean-room C++20 / CUDA** — including **75,000+ LOC of hand-written native GPU kernels** and **137,000+ LOC of automated & layer-by-layer verification suites** (`1.06 : 1` test-to-source ratio) — with **zero Python, zero PyTorch, zero open-source ML frameworks, and zero runtime JIT**;
-> - **Systems-Level Breakthroughs**: **4.5× faster elastic cold start (`~90 s → ~20 s`)**, **−95% to −97% host RAM (`~1.2 GB`)**, and **dramatically lower GPU hardware barriers** (15s 768p joint A/V on a single 32 GB consumer GPU, expanding down to RTX 4090 / 4080 / 3090 / 4060 / 3060) — unlocking **aggressive scale-to-zero shutdown** and **multi-tier API profitability**;
-> - **Go-To-Market Focus (To B Deep Commercialization + C-End / Developer API)**: Built primarily for **To B commercial engine licensing, elastic platform integration, and bespoke enterprise customization**, while serving **developers and C-end users** with high-value APIs via **[9hao Orange (v.nat6.net)](https://v.nat6.net)** and our upcoming one-click personal desktop ecosystem (*public capability showcase only — core source code is proprietary and not published here*).
+> - **265,000+ LOC of clean-room C++20 / CUDA** (**75,000+ LOC** rewritten native GPU kernels + **137,000+ LOC** automated & layer-by-layer parity tests, `1.06 : 1` test ratio) — **zero Python, zero PyTorch, zero external ML frameworks, zero runtime PTX JIT**;
+> - **Single RTX 5090 (32 GB) Head-to-Head vs. TELA**: **`1.54×` faster end-to-end (`-35%` latency)** across all 3 official benchmark workloads, **`2.36×` faster encoding**, **`~1.2–1.4 GB` resident host RAM (`−95%` to `−97%`)**, and **`4.5×` faster cloud cold start (`~90s → ~20s`)**, offering both full-precision **`Xihe-Max`** and accelerated **`Xihe`** tiers on the exact same weights;
+> - **Ecosystem & Commercialization**: Built for **To B commercial engine licensing, elastic GPU clouds, and API marketplaces**, while welcoming **idle GPUs worldwide (any VRAM size)** into our upcoming elastic compute network and serving creators online at **[v.nat6.net](https://v.nat6.net/?lang=en)** & **[9Hao Studio](https://v.nat6.net/studio)** (*public capability showcase only — proprietary engine source is not published here*).
 
 ---
 
-## Fundamental Difference: Xihe Bare-Metal Rebuild vs Mainstream Optimization Stacks
+## 🎬 Live 3-Way Synchronized Video Comparisons (Single RTX 5090)
 
-Most AI video optimization solutions on the market remain **surface-level patches on top of Python + PyTorch / open-source node frameworks** — applying off-the-shelf quantization scripts, fast-sampling LoRAs, or post-processing overlays. Because they never touch the underlying execution substrate, they still suffer **slow cold starts, massive host RAM bloat, enterprise-GPU lock-in, and quality degradation under compression**.
+> Every sample below was generated end-to-end on the **exact same single NVIDIA RTX 5090 (32 GB, `sm_120`)** using **identical official reference images, `1344×768`, `seed=42`, and verbatim prompts**.
+> **Left**: MiniMax H3 Official (2K) · **Center**: TELA Prebuilt CLI · **Right**: **Xihe Native C++20 / CUDA Engine**.
+>
+> 🔊 **Want to blind-compare all 3 native audio tracks, scrub frames, or toggle `Xihe-Max`?** 👉 **[Open the Interactive 3-Way A/V Inspector at v.nat6.net](https://v.nat6.net/?lang=en#showcase)**
+> 📥 **Download 1080p side-by-side MP4s with native broadcast audio**: 👉 **[GitHub Release `v1.9.16-showcase`](https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase)**
 
-**Xihe takes a fundamentally different systems route — rewriting the entire stack from storage I/O and memory arenas down to native GPU kernel libraries, verified layer-by-layer against high-precision references:**
+---
+
+### Case 01 · Game UI Loadout & Run (`15.1s · Ref2VA · 2 Refs · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=en#showcase">
+    <img src="../../assets/demos/case01_game_ui_3way.webp" alt="Case 01: Game UI Loadout & Run — Official vs TELA vs Xihe" width="100%" />
+  </a>
+</p>
+
+- **Measured Result**: **Xihe finishes in `337.2s`**, saving **`168.4s` over TELA (`505.6s`, `1.50×` faster / `-33%`)** with `2.42×` faster encoding; full-precision **`Xihe-Max` (`501.8s`)** also outperforms TELA.
+- **Visual & Audio Fidelity**: Cleanly preserves `CONFIRM CONFIG` UI click and particle dissolve, sharp mechanical knuckles, and 14.5s cyberpunk rain-street composition; full `-14.7 LUFS / -1.7 dBTP` audio with zero clipping (TELA is 11 dB quieter at `-25.7 LUFS`).
+- **Full-HD Audio MP4**: [▶ Watch / Download 1080p 3-Way MP4 with Audio (8.5 MB)](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case01_game_ui_3way_official_tela_xihe.mp4) · [🔊 Interactive Blind A/B on v.nat6.net](https://v.nat6.net/?lang=en#showcase)
+
+<details>
+<summary>🔍 Expand 4-Way Keyframe Parity Grid (Official / TELA / Xihe-Max / Xihe) & Prompt Summary</summary>
+
+<p align="center">
+  <img src="../../assets/demos/case01_game_ui_4way_keyframes.jpg" alt="Case 01 4-Way Keyframe Parity" width="100%" />
+</p>
+
+> **Official Prompt Summary**: `[Ref2VA · 2 refs]` Cybernetic character equips gear in a graffiti-style game menu, clicks `CONFIRM CONFIG`, and UI particles dissolve into a third-person rain-soaked cyberpunk street run.
+
+</details>
+
+---
+
+### Case 02 · Underground Trap Detective MV (`10.1s · Ref2VA · 3 Refs · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=en#showcase">
+    <img src="../../assets/demos/case02_trap_mv_3way.webp" alt="Case 02: Underground Trap Detective MV — Official vs TELA vs Xihe" width="100%" />
+  </a>
+</p>
+
+- **Measured Result**: **Xihe completes in `212.8s`**, **`1.56×` faster than TELA (`332.4s`, `-36%`)**; full-precision **`Xihe-Max` (`313.2s`)** beats TELA in both end-to-end and raw DiT latency.
+- **Typography & Broadcast Audio**: Kinetic beat-synced bold text (`TWO FLY / BROTHERS / CASE COMPLETE`) remains crisp and accurately spelled on Xihe (TELA misspells `BROTHEIS`), with broadcast-safe **`-1.0 dBTP` zero-clipping audio** (TELA clips at `0.00 dBTP`).
+- **Full-HD Audio MP4**: [▶ Watch / Download 1080p 3-Way MP4 with Audio (5.6 MB)](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case02_trap_mv_3way_official_tela_xihe.mp4) · [🔊 Interactive Blind A/B on v.nat6.net](https://v.nat6.net/?lang=en#showcase)
+
+<details>
+<summary>🔍 Expand 4-Way Keyframe Parity Grid (Official / TELA / Xihe-Max / Xihe) & Prompt Summary</summary>
+
+<p align="center">
+  <img src="../../assets/demos/case02_trap_mv_4way_keyframes.jpg" alt="Case 02 4-Way Keyframe Parity" width="100%" />
+</p>
+
+> **Official Prompt Summary**: `[Ref2VA · 3 refs]` Two detectives rap through a tunnel over heavy 808 bass with bold beat-synced titles: `TWO FLY / CLUES / BROTHERS / AS ONE / CUT GOLD / CASE COMPLETE`.
+
+</details>
+
+---
+
+### Case 03 · Twin Magicians Stage Swap (`6.6s · I2VA · First Frame · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=en#showcase">
+    <img src="../../assets/demos/case03_magicians_3way.webp" alt="Case 03: Twin Magicians Stage Swap — Official vs TELA vs Xihe" width="100%" />
+  </a>
+</p>
+
+- **Measured Result**: **Xihe completes in `110.4s`**, **`1.62×` faster than TELA (`178.4s`, `-38%`)**; **`Xihe-Max` (`158.6s`)** is also `11.1%` faster.
+- **Physical Consistency & Blind Eval Winner**: Dense smoke, unbroken star wands throughout the smoke transition (TELA drops wands mid-smoke), clean black/white tuxedo swap with conserved glove colors, and `9.25–10.01` lattice artifact score beating both TELA (`12.09`) and Official (`11.22`).
+- **Full-HD Audio MP4**: [▶ Watch / Download 1080p 3-Way MP4 with Audio (1.8 MB)](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case03_magicians_3way_official_tela_xihe.mp4) · [🔊 Interactive Blind A/B on v.nat6.net](https://v.nat6.net/?lang=en#showcase)
+
+<details>
+<summary>🔍 Expand 4-Way Keyframe Parity Grid (Official / TELA / Xihe-Max / Xihe) & Prompt Summary</summary>
+
+<p align="center">
+  <img src="../../assets/demos/case03_magicians_4way_keyframes.jpg" alt="Case 03 4-Way Keyframe Parity" width="100%" />
+</p>
+
+> **Official Prompt Summary**: `[I2VA · first frame]` Two magicians wave star wands into dense smoke; when smoke clears, black and white tuxedos swap while gloves remain unchanged, bowing as red curtains turn blue and close.
+
+</details>
+
+---
+
+## 📊 Verified Benchmarks & Charts
+
+### 1. Single RTX 5090 (32 GB) Head-to-Head: Xihe vs. Xihe-Max vs. TELA
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-speed-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-speed-overview-light.svg" />
+    <img src="../../assets/charts/xihe-speed-overview-light.svg" alt="Xihe vs Xihe-Max vs TELA End-to-End Speed Benchmark on Single RTX 5090" width="100%" />
+  </picture>
+</p>
+
+| Case | Engine | End-to-End | Encode | DiT | VAE | Peak VRAM | Resident RAM | Audio Peak |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **01 · 15.1s** (`362f · Ref2VA`) | TELA | `505.6s` | `18.0s` | `455.2s` | `12.8s` | `27.7 GiB` | `5.3 GiB` | `-25.7 LUFS` |
+| | **Xihe-Max** | `501.8s` | `7.5s` | `473.2s` | `19.8s` | `27.9 GiB` | `1.4 GiB` | `-1.7 dBTP` |
+| | **Xihe** | **`337.2s` (`-33%`)** | **`7.4s`** | **`305.3s`** | `23.2s` | `27.9 GiB` | **`1.4 GiB`** | **`-1.7 dBTP`** |
+| **02 · 10.1s** (`243f · Ref2VA`) | TELA | `332.4s` | `17.9s` | `293.6s` | `9.0s` | `25.6 GiB` | `5.2 GiB` | `0.00 dBTP` clip |
+| | **Xihe-Max** | **`313.2s` (`-5.8%`)** | `8.2s` | **`290.3s`** | `13.5s` | `26.6 GiB` | `1.4 GiB` | **`-1.3 dBTP`** |
+| | **Xihe** | **`212.8s` (`-36%`)** | **`8.3s`** | **`188.8s`** | `14.1s` | `26.6 GiB` | **`1.4 GiB`** | **`-1.0 dBTP`** |
+| **03 · 6.6s** (`158f · I2VA`) | TELA | `178.4s` | `15.9s` | `132.0s` | `7.4s` | `24.4 GiB` | `4.3 GiB` | `-11.6 dBTP` |
+| | **Xihe-Max** | **`158.6s` (`-11%`)** | `6.3s` | `141.4s` | `9.5s` | `26.6 GiB` | `1.4 GiB` | `-18.8 dBTP` |
+| | **Xihe** | **`110.4s` (`-38%`)** | **`5.9s`** | **`94.1s`** | `9.2s` | `26.6 GiB` | **`1.4 GiB`** | `-18.7 dBTP` |
+| **3-Case Total (31.8s video)** | TELA | `1,016.4s` | `51.8s` | `880.9s` | `29.3s` | `27.7 GiB` | `5.3 GiB` | Quiet / Clipping |
+| | **Xihe-Max** | **`973.6s`** | `21.9s` | `905.0s` | `42.7s` | `27.9 GiB` | **`1.4 GiB`** | Broadcast clean |
+| | **Xihe** | **`660.4s` (`1.54×`)** | **`21.6s` (`2.36×`)** | **`588.2s`** | `46.4s` | `27.9 GiB` | **`1.4 GiB`** | **Broadcast clean** |
+
+---
+
+### 2. Bare-Metal Systems Economics: Cold Start, Host RAM & Kernel Throughput
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-systems-impact-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-systems-impact-light.svg" />
+    <img src="../../assets/charts/xihe-systems-impact-light.svg" alt="Xihe Bare-Metal Systems Economics" width="100%" />
+  </picture>
+</p>
+
+> Full RTX 5090 (32 GB) vs. RTX PRO 6000 (96 GB) cross-tier measurements (480p / 768p / 2K) & methodology: **[Benchmarks & Verification (`docs/BENCHMARKS.md`)](../BENCHMARKS.md)**.
+
+| Commercial / Systems Metric | Legacy Baseline / PyTorch | Xihe · 32 GB GPU (RTX 5090) | Xihe · 96 GB GPU (RTX PRO 6000) | Net Business Impact |
+|---|---:|---:|---:|---|
+| **Distributed Storage Cold Warmup** | `~90 s` | **`~20 s`** | **`2.05×`** single-card local load | **`4.5×` faster wake**, enables aggressive scale-to-zero |
+| **Resident Host RAM (`VmRSS`)** | `25–32 GB` | **`~1.2 GB`** (**`−95.2%`**) | **`~0.97 GB`** (**`−97.0%`**) | Removes high-RAM server dependency |
+| **15s 768p Multi-Ref Joint A/V (Full Precision)** | `~1,962 s` (dense) / `~670 s` (PyTorch) | **Runs cleanly in 32 GB** (`460 s` core DiT) | **`493.7 s`** full end-to-end (`8m 13s`) | **`4.26×`** vs. dense · **`1.36×`** vs. PyTorch |
+| **5s 480p Joint A/V (Xihe-Max Flagship)** | `~48 s` (early) | **`37–41 s`** | **`31.4 s`** (all-5-stage VRAM resident) | **100% deterministic** across nodes |
+| **5s 480p Joint A/V (Xihe Elastic Lane)** | `~39–42 s` (baseline) | **`~28 s`** (**`27%–31%` faster**) | Per-request isolated (VIP stays full-precision) | **Zero extra VRAM · zero extra weights** |
+| **5s 768p / 2K High-Resolution (Full Precision)** | Frequent OOM on 32 GB | All resolutions inside `≤ 26.8 GB` | **`~86 s` (768p)** · **`~155 s` (2K)** | Predictable commercial SLA delivery |
+| **Native Sparse Attention Kernel Throughput** | `~233 TF/s` (BF16) | **`~600 TOP/s`** | **`~609 TOP/s`** | **Zero register spill · zero runtime PTX JIT** |
+
+---
+
+## ⚔️ Bare-Metal Rebuild vs. Surface Optimizations
 
 | Dimension | Mainstream Surface Optimizations (Quant Scripts / Fast LoRAs / Framework Wrappers) | Xihe Full-Stack Bare-Metal Engine Rebuild |
 |---|---|---|
-| **Architectural Depth** | Surface plugins on Python / PyTorch / open-source graph frameworks (off-the-shelf compression, LoRA speedups, effect overlays) | **265,000+ LOC clean-room C++20/CUDA** (**75,000+ LOC custom GPU kernel library**), completely eliminating Python & third-party ML frameworks |
-| **Elastic Boot & Idle Burn** | 90s–180s+ cold starts + runtime JIT compilation stalls; platforms dare not shut down during off-peak hours | **`~20 s` cold start (`4.5×` faster) + zero JIT**, enabling instant wake-to-serve and **aggressive scale-to-zero shutdown** |
-| **Hardware & Host RAM Floor** | Locked to high-RAM enterprise servers (`25–32 GB` host RAM/GPU) and scarce 80–96 GB datacenter cards | **Host RAM cut `95%–97%` (`~1.2 GB`)**; single 32 GB GPU runs 15s joint A/V cleanly, scaling down toward **4090/4080/3090/4060/3060** |
-| **Fidelity & Consistency** | LoRA shortcuts and naive compression distort native model distributions (waxy skin, broken motion, A/V drift) | **Layer-by-layer numerical parity + 70+ real-silicon falsifications + 4-layer veto quality gate**, 100% cross-node determinism |
-| **To B Business Model Ceiling** | Identical cost curves force commodity price wars with thin margins | Unlocks **To B commercial customization**, **multi-tier API pricing matrices**, and a **global idle-GPU elastic supply network** |
+| **Architectural Depth** | Surface plugins on Python / PyTorch / open-source graph frameworks | **265,000+ LOC clean-room C++20/CUDA** (**75,000+ LOC custom GPU kernel library**), zero Python & third-party ML frameworks |
+| **Elastic Boot & Idle Burn** | `90s–180s+` cold starts + runtime JIT stalls; platforms keep GPUs idling off-peak | **`~20 s` cold start (`4.5×` faster) + zero JIT**, enabling instant wake-to-serve and **aggressive scale-to-zero shutdown** |
+| **Hardware & Host RAM Floor** | Locked to high-RAM enterprise servers (`25–32 GB` host RAM/GPU) and 80–96 GB datacenter cards | **Host RAM cut `95%–97%` (`~1.2 GB`)**; single 32 GB GPU runs 15s joint A/V cleanly, scaling down toward **4090/4080/3090/4060/3060** |
+| **Fidelity & Consistency** | LoRA shortcuts and naive compression distort textures, text, and audio sync | **Layer-by-layer numerical parity + 70+ real-silicon falsifications + 4-layer veto quality gate**, 100% cross-node determinism |
+| **To B Business Ceiling** | Identical cost curves force commodity price wars | Unlocks **To B commercial customization**, **multi-tier API pricing matrices**, and a **global idle-GPU elastic supply network** |
 
 ---
 
-## 1. Why the Inference Engine Defines AI Video Unit Economics
-
-Most AI video API providers and internal enterprise pipelines face the exact same profitability trap — **strong models, broken cloud economics**:
-
-1. **Slow Cold Starts Force Idle GPU Burn**: Traditional Python / PyTorch / node-graph inference stacks take 90–180+ seconds to boot and suffer runtime JIT compilation spikes. Platforms are forced to keep GPUs running idle during low-traffic windows just to protect latency.
-2. **Host Memory Bloat Drives Up Server Costs**: Conventional weight loading holds 25–32+ GB of resident host RAM per GPU, requiring expensive high-memory enterprise servers.
-3. **80–96 GB VRAM Walls Lock Pricing Into a Single Expensive Tier**: Long-form, high-resolution audio-video generation has historically required scarce datacenter GPUs, leaving API providers unable to build tiered pricing for cost-sensitive users.
-4. **The Quality-vs-Speed Trap**: Aggressive shortcuts or naive distillation inflate speed metrics at the expense of blurry textures, broken motion, and drifting audio — causing paid traffic to churn.
-
-**Xihe eliminates all four structural bottlenecks — transforming AI video inference from a capital-heavy always-on cost center into a high-margin, elastic, hardware-tiered business engine.**
-
----
-
-## 2. Commercial Breakthroughs & New Business Model Innovation
+## 💡 Commercial Flywheels & Business Models
 
 ```mermaid
 flowchart LR
@@ -85,145 +217,52 @@ flowchart LR
     O4 -.->|"Unlocks New Profit Curves"| X4
 ```
 
-### 1. Ultra-Fast Cold Start & Elastic Scheduling
-- **4.5× Faster Cold Warmup**: Full multimodal model warmup over distributed cloud storage drops from **~90 s to ~20 s**, with **zero runtime JIT compilation** and immediate serving readiness.
-- **Built for Elastic & Serverless GPU Platforms**: Commercial API platforms running on elastic compute pools can scale capacity up on demand in seconds and dramatically shrink idle warm-standby overhead.
-
-### 2. Aggressive Scale-to-Zero Power Management
-- **Turn Off Idle GPUs Without Fear**: Because cold wake-to-serve latency is cut by ~70 seconds, platforms with uneven traffic — as well as **in-house enterprise teams and small studios** — can apply **much more aggressive idle-shutdown policies**, paying for silicon only when orders actually arrive and shutting down to zero cost during off-peak hours.
-
-### 3. Lower Hardware Barriers & Multi-Tier Deployment Roadmap
-- **−95% to −97% Host RAM Footprint (`25–32 GB → ~1.0–1.2 GB`)**: Eliminates the requirement for high-RAM host servers, unlocking dense multi-GPU deployments on lean hardware.
-- **From Enterprise 96 GB Down to Consumer-Class GPUs**:
-  - **Production-Proven Today**: **RTX PRO 6000 (96 GB)** all-resident flagship nodes + **RTX 5090 (32 GB)** single-GPU elastic workhorses handling full **15-second 768p joint audio-video** generation with zero OOM.
-  - **Upcoming Lower-VRAM Deployment Roadmap**: Expanding support toward **RTX 4090 (24 GB)** and exploring ultra-accessible deployment modes for **RTX 3090, RTX 4080, RTX 4060, and RTX 3060** GPUs.
-- **New Multi-Dimensional API Product & Pricing Models**: API providers can now segment customers profitably across **hardware tiers × precision/speed lanes**:
-  - **Flagship Precision Lane**: Uncompromised full-step deterministic fidelity for high-value enterprise SLAs;
-  - **High-Throughput Elastic Lane**: Request-level accelerated routing on the exact same node and weights (**~30% faster**, zero extra VRAM) for higher margins on standard traffic;
-  - **Cost-Sensitive Mass-Market Tiers**: Exploring lower-VRAM deployment footprints to profitably serve price-sensitive developers and high-volume creative iteration.
-
-### 4. Global Idle-GPU Elastic Compute Network & Upcoming Xihe Personal Desktop Edition
-- **Open Onboarding for Idle GPUs Worldwide (Any VRAM Tier)**: If you have idle GPU capacity — whether datacenter nodes, studio workstations, or lower-VRAM consumer cards — **you can apply to connect your GPUs into our upcoming global elastic compute network to monetize idle compute**.
-  - Even **lower-VRAM GPUs** can be integrated into our broader **MiniMax H3 service framework** under clearly differentiated pricing and speed tiers compared to flagship cards — maximizing global utilization of underused GPU hardware.
-- **Next Consumer Milestone — Xihe Personal Desktop Edition**:
-  - A **one-click, zero-setup desktop inference application** built for individual creators, enthusiasts, and small teams;
-  - Effortlessly put home and personal hardware to work (including **RTX 4060, RTX 4080, RTX 3060, RTX 3090, RTX 4090, and RTX 5090**) — completing our full ecosystem from **B2B elastic API clouds → global idle-GPU supply network → one-click C-end desktop deployment**.
+- **Ultra-Fast Cold Start + Scale-to-Zero**: Cutting cloud warmup from `~90s` to `~20s` (`4.5×`) with zero JIT jitter lets Serverless GPU clouds, enterprise teams, and indie studios power down idle nodes aggressively without sacrificing wake latency.
+- **Multi-Tier API Pricing**: Run flagship **`Xihe-Max`** precision and high-margin **`Xihe`** elastic throughput on the exact same node and shared weights (`+0 B VRAM`), while expanding hardware coverage from PRO 6000 (96 GB) & RTX 5090 (32 GB) down toward **RTX 4090 / 4080 / 3090 / 4060 / 3060**.
+- **Global Idle-GPU Elastic Compute Network & Xihe Personal Desktop Edition**: Apply to monetize idle GPUs of **any VRAM capacity** under tiered pricing/speed lanes, alongside our upcoming one-click **Xihe Personal Desktop Edition** for creators and studios.
 
 ---
 
-## 3. Real-Hardware Verified Benchmarks
+## 🏗️ Six First-Principles Architectural Pillars
 
-> All numbers below were measured end-to-end on real NVIDIA Blackwell production silicon under deterministic reproducibility checks and a 4-layer commercial audiovisual quality gate. See [Benchmarks & Verification](../BENCHMARKS.md) for methodology.
+> **IP Boundary**: To protect proprietary IP and our commercial partners' moat, this section outlines the underlying hardware physics and systems architecture without exposing internal CUDA kernels, quantization recipes, or binary layouts.
 
-| Commercial / Systems Metric | Legacy Baseline / PyTorch | Xihe · 32 GB GPU (RTX 5090) | Xihe · 96 GB GPU (RTX PRO 6000) | Net Business Impact |
-|---|---:|---:|---:|---|
-| **Distributed Storage Cold Warmup** | `~90 s` | **`~20 s`** | **`2.05×`** single-card local/block load | **`4.5×` faster wake**, enables aggressive scale-to-zero |
-| **Resident Host RAM (`VmRSS`)** | `25–32 GB` | **`~1.2 GB`** (**`−95.2%`**) | **`~0.97 GB`** (**`−97.0%`**) | Removes high-RAM server dependency |
-| **15s 768p Multi-Ref Joint A/V (Full Precision)** | `~1,962 s` (early dense) / `~670 s` (PyTorch) | **Runs cleanly in 32 GB** (`460 s` core DiT) | **`493.7 s`** full end-to-end (`8m 13s`) | **`4.26×`** vs early dense · **`1.36×`** vs PyTorch |
-| **5s 480p Joint A/V (Flagship Full-Precision Lane)** | `~48 s` (early) | **`37–41 s`** (exact full-step) | **`31.4 s`** (all-stage resident) | **100% deterministic** across nodes |
-| **5s 480p Joint A/V (Elastic Accelerated Lane)** | `~39–42 s` (full-step) | **`~28 s`** (**`27%–31%` faster**) | Per-request isolated (VIP stays full-step) | **Zero extra VRAM · zero extra weights** |
-| **5s 768p / 2K High-Resolution (Full Precision)** | Frequent OOM on 32 GB | All resolutions inside `≤ 26.8 GB` | **`~86 s` (768p)** · **`~155 s` (2K)** | Predictable commercial SLA delivery |
-| **Native Sparse Attention Kernel Throughput** | `~233 TF/s` (BF16) | **`~600 TOP/s`** | **`~609 TOP/s`** | **Zero register spill · zero runtime PTX JIT** |
-
----
-
-## 4. Deep Architecture & Six First-Principles Breakthroughs (Trade-Secret Safe)
-
-> **For Systems Architects & Infrastructure Leaders**: To protect proprietary IP and our commercial partners' moat, this section presents the **underlying hardware physics, mathematical failure modes, and architectural breakthroughs** behind Xihe — without exposing internal CUDA kernels, quantization recipes, scheduling parameters, or binary layouts.
-
-```mermaid
-flowchart TB
-    subgraph CORE["Xihe Native Engine · Six First-Principles Pillars (265K+ LOC Pure C++20/CUDA)"]
-        P1["1. Bare-Metal Deterministic Arena<br/>Zero Framework · Zero PTX JIT · Zero Fragmentation"]
-        P2["2. Outlier-Reshaping Low-Bit + Precision Redlines<br/>Orthogonal Balancing · Sensitive-Path Isolation · Decoupled Sideband"]
-        P3["3. Roofline-Driven Spatiotemporal Sparsity<br/>On-Chip Pipeline · Zero Register Spill · ~600 TOP/s"]
-        P4["4. Trajectory-Aware Dual-Mode Engine<br/>Single Weights · Zero VRAM Overhead · Per-Request VIP Isolation"]
-        P5["5. Storage-Aware Direct Cold Boot<br/>Parallel Direct Load + Immediate Host RAM Reclamation"]
-        P6["6. Decoupled Multi-Tier Memory Hierarchy<br/>96GB Resident → 32GB Pipelined → 24/16/12GB Roadmap"]
-    end
-
-    subgraph BIZ["Three Compounding Commercial Flywheels"]
-        B1["4.5× Faster Cold Start (~20s) + Aggressive Scale-to-Zero<br/>Near-Zero Idle GPU Burn"]
-        B2["Host RAM −95% to −97% (~1.2GB)<br/>Eliminates Expensive High-RAM Servers"]
-        B3["Multi-Tier API Pricing + Global Idle-GPU Network<br/>Flagship VIP · High-Margin Elastic · One-Click Desktop"]
-    end
-
-    P1 & P5 --> B1
-    P1 & P5 & P6 --> B2
-    P2 & P3 & P4 & P6 --> B3
-```
-
-### 1. Bare-Metal Deterministic Execution: Eliminating Graph Overhead, JIT Spikes & Fragmentation OOM
-- **The Industry Pain Point**: Across a 33B-class multimodal pipeline (multimodal encoder → joint diffusion backbone → 3D causal video decoder → audio decoder → upscaling), Python/PyTorch dynamic-graph runtimes suffer three compounding taxes: host launch bubbles across fine-grained ops, allocator fragmentation across heterogeneous stage footprints ("OOM with 4–6 GB still free"), and unpredictable runtime JIT compilation stalls on freshly booted serverless nodes.
-- **First-Principles Solution**: Xihe removes Python and external ML frameworks entirely in favor of a single-process C++20/CUDA engine featuring **compile-time-bounded deterministic Arena memory leases** (statically proving peak VRAM before execution begins) and **target-native precompiled machine code** with zero runtime PTX JIT and zero local register stack spilling.
-- **Proven Result**: Full 15-second high-resolution joint A/V runs cleanly inside `≤ 26.8 GB` peak VRAM on consumer 32 GB silicon; 96 GB workstation nodes switch automatically to full 5-stage residency, shrinking per-request host-to-device PCIe traffic to hundreds of kilobytes.
-
-### 2. Distribution-Reshaping Low-Bit Compute & Heterogeneous Precision Redlines
-- **The Industry Pain Point**: Naive low-bit quantization degrades multimodal diffusion into waxy plastic textures, broken high-frequency details, and audible audio clipping — while statically merging low-step fine-tuned adapters into low-bit backbones quietly destroys fine-tuning gains.
-- **The Physics & Math**:
-  1. High-dimensional joint audiovisual layers exhibit **heavy-tailed outlier kurtosis** across channels; naive quantization lets a handful of extreme channels stretch the quantization grid and starve every normal channel of effective bits;
-  2. **Cross-modal error sensitivity spans orders of magnitude**: continuous acoustic waveforms amplify tiny quantization noise floors across temporal decoding far more severely than redundant visual blocks;
-  3. **Low-step adapter signal-to-noise floor**: whenever an adapter's weight delta norm sits significantly below the base quantization step size, offline static fusion allows base quantization noise to swamp the learned update direction.
-- **First-Principles Solution**: Xihe reshapes activation energy distributions via **mathematical orthogonal transforms** prior to low-bit Tensor Core execution, enforces **hard heterogeneous precision redlines** around perceptually sensitive subsystems (such as acoustic reconstruction), and decouples high-precision low-rank sidebands from low-bit backbones for next-generation low-step research.
-
-### 3. Blackwell Roofline-Driven Spatiotemporal Sparsity: Beating the "Paper FLOPs" Illusion
-- **The Industry Pain Point**: 15-second high-resolution joint A/V sequences scale to tens of thousands of tokens where quadratic dense attention dominates runtime — yet many academic/open-source sparse methods cut theoretical FLOPs while actually running *slower* on real GPUs due to irregular memory access, extra CTA synchronization barriers, and register spilling.
-- **The Physics**: Real modern silicon throughput is bounded by **on-chip SRAM bandwidth, register-file residency, and compute/memory pipeline overlap**, not raw theoretical MAC counts.
-- **First-Principles Solution**: Engineered backward from the **NVIDIA Blackwell Roofline**, Xihe's native CUDA sparse attention leverages 3D spatiotemporal locality with hardware-aligned block sparsity, overlapping quantization, statistical reuse, and asynchronous prefetch in a single on-chip pipeline with **zero local register spill**.
-- **Proven Result**: Sustained **`~600 TOP/s`** effective throughput on real Blackwell silicon (**`>2.5×`** vs standard BF16), driving **`4.26×`** core generation speedup on 15s multi-reference workloads vs early dense baselines.
-
-### 4. Trajectory-Aware Dual-Mode Request Routing: Serving Flagship VIP & High-Margin Elastic Tiers on One Engine
-- **The Industry Pain Point**: Commercial API platforms face a painful split: strict full-step inference limits margins on high-volume traffic, while blanket step-skipping breaks fine physical hand/object motion and alienates enterprise SLAs; running duplicate weights or separate fleets doubles VRAM and fragments utilization.
-- **The Physics**: Diffusion / flow-matching trajectory curvature is highly non-uniform — early composition and high-frequency motion transitions carry steep curvature that cannot be approximated blindly, whereas smoother mid-to-late segments exhibit strong dynamical continuity.
-- **First-Principles Solution**: On a **single resident process, single weight copy, and zero additional VRAM**, Xihe provides **strict per-request dual-mode isolation** — locking VIP traffic unconditionally to 100% exact full-step determinism (zero cross-request drift even under interleaved traffic) while routing elastic standard traffic through trajectory-aware adaptive reuse with automatic fallback guards.
-- **Proven Result**: **`27%–31%` faster** on elastic standard workloads with zero retraining and zero extra VRAM or storage.
-
-### 5. Storage-Topology-Aware Direct Cold Boot & Instant Host RAM Reclamation
-- **The Industry Pain Point**: Multi-gigabyte diffusion weights loaded through conventional OS memory-mapped I/O suffer single-threaded page-fault stalls (90s+ cold starts) over cloud network filesystems while pinning 25–32 GB of host RAM per GPU — crippling serverless elasticity and aggressive shutdown economics.
-- **The Physics**: Distributed cloud filesystems and local container block devices exhibit opposite concurrency profiles (the former requires controlled parallel large-block direct reads to saturate aggregate bandwidth, while the latter throttles under naive multi-threaded direct streams); furthermore, keeping read-only file pages pinned in host RAM after GPU upload yields zero inference benefit.
-- **First-Principles Solution**: Xihe's **storage-topology-aware parallel direct weight loader** adapts automatically to the underlying storage and single/multi-GPU topology under a tight bounded host buffer cap, followed by **immediate post-upload host memory reclamation**.
-- **Proven Result**: Distributed cloud storage cold warmup drops from **`~90 s` to `~20 s` (`4.5×` faster)**, single-GPU container block storage speeds up **`2.05×`**, and resident host RAM shrinks from **`25–32 GB` to `~1.0–1.2 GB` (`−95%` to `−97%`)** — unlocking aggressive scale-to-zero economics and eliminating high-RAM host requirements.
-
-### 6. Decoupled Multi-Tier Memory Hierarchy: Built to Scale Down From 96 GB to Consumer & Desktop GPUs
-- **The Industry Pain Point**: Most high-performance inference stacks hardcode 80 GB datacenter residency assumptions and either crash or collapse to unusable CPU swap speeds on 12–24 GB consumer cards.
-- **First-Principles Solution**: Xihe cleanly decouples **compute scheduling, weight residency, request activation arenas, and asynchronous staged streaming** into a hardware-adaptive hierarchy — full 5-stage residency on 96 GB workstation cards, tight zero-copy pipelining on 32 GB RTX 5090s, and a unified expansion path down to **RTX 4090 / 4080 / 3090 / 4060 / 3060** for both our upcoming **global idle-GPU compute network** and **one-click Xihe Personal Desktop Edition**.
-
-> **Why This Moat Cannot Be Easily Cloned**
-> Real defensibility never rests on a single isolated paper trick — it comes from the tight end-to-end systems coupling of all six layers across **265,000+ lines of clean-room C++20/CUDA**, a **`1.06 : 1` automated test ratio**, and **70+ formally falsified real-silicon experiments**.
+| # | Pillar | First-Principles Breakthrough | Silicon-Verified Result |
+|---|---|---|---|
+| **01** | **Bare-Metal Deterministic Arena** | Clean-room C++20/CUDA single-process runtime with compile-time-bounded VRAM arenas and precompiled SM120 machine code (`PTX=0`), eliminating Python launch bubbles, allocator fragmentation, and JIT spikes. | `≤ 26.8 GB` peak VRAM for 15s full-res A/V on 32 GB cards; all-5-stage VRAM residency on 96 GB workstations. |
+| **02** | **Outlier-Reshaping Low-Bit + Precision Redlines** | Orthogonal transforms flatten heavy-tailed activation outliers before low-bit tensor compute; audio/text/ref pathways stay isolated at high precision with decoupled low-rank sidebands. | Zero waxy smoothing; broadcast-safe `-1.0 dBTP` clean audio; razor-sharp UI text and facial fidelity. |
+| **03** | **Blackwell Roofline Sparse Kernels** | Hardware-aligned 3D spatiotemporal block sparsity co-designed for SRAM bandwidth and register residency, overlapping async prefetch with Tensor Core math at `0 local spill`. | **`~600 TOP/s`** measured throughput (`>2.5×` over BF16); **`4.26×`** faster core generation vs. dense baseline. |
+| **04** | **Trajectory-Aware Per-Request Dual-Mode** | Single process, single weight copy (`+0 B VRAM`) serving both **`Xihe-Max`** flagship precision and **`Xihe`** adaptive reuse with automatic complex-motion fallback and strict per-request isolation. | Byte-identical VIP outputs under interleaved load; **`1.54×`** end-to-end speedup over TELA. |
+| **05** | **Storage-Adaptive Direct Cold Boot** | Topology-aware direct I/O parallel loader tuned per storage medium, paired with immediate host RAM reclamation once weights land in VRAM. | **`4.5×`** cloud cold start (`~90s → ~20s`), **`2.05×`** local disk load, **`−95%` to `−97%`** host RAM. |
+| **06** | **Decoupled Multi-Tier VRAM Hierarchy** | Compute pipelines, weight residency, activations, and cross-stage transfers are fully decoupled to span 96 GB resident nodes, 32 GB pipelined cards, and upcoming lower-VRAM tiers. | Powers production PRO 6000 / 5090 fleets, **4090–3060** roadmap, Idle-GPU Network, and Personal Desktop Edition. |
 
 ---
 
-## 5. Massive Empirical Verification & 4-Layer Commercial Quality Gate
+## 🛡️ 4-Layer Commercial Quality Gate
 
-Speed without commercial-grade quality destroys retention. Every Xihe release passes:
-
-- **265,000+ lines of native C++20/CUDA**, backed by **137,000+ lines of automated tests** (**`1.06 : 1` test-to-source ratio**).
-- **Layer-by-Layer Parity & 70+ Real-Silicon Falsification Records**: Every architectural hypothesis is tested layer-by-layer against high-precision references; more than **70** plausible optimizations that degraded fidelity or regressed real silicon throughput have been formally falsified and permanently rejected.
-- **Four-Layer Veto-Powered Quality Gate**:
-  1. **Multi-Dimensional Objective Signal Audit** (spatial/frequency artifacts, temporal continuity, audio loudness & true-peak safety);
-  2. **Native Multimodal Audio-Video Blind Review** (prompt-free blind transcription + randomized sealed A/B evaluation);
-  3. **1:1 Native-Pixel Crop & Full-Motion Human Review**;
-  4. **Hardware Sanitizers & Dual-Gate Independent Adversarial Code Audits** (zero memory errors, zero race conditions, zero register spill, cross-node deterministic verification).
+- **`265,000+` LOC** clean-room C++20/CUDA with **`137,000+` LOC** of automated tests (**`1.06 : 1` test-to-source ratio**).
+- **Layer-by-Layer Parity + `70+` Real-Silicon Falsifications**: Every failed or quality-degrading optimization shortcut is permanently archived so it never reaches production.
+- **4 Veto Layers**:
+  1. **Multi-Dimensional Objective Telemetry**: Periodic spectral artifacts, temporal boundary jumps, tail-frame decay, noise floor, and audio loudness / true-peak clipping checks.
+  2. **Native Multimodal A/V Blind Review**: Synchronized full-clip video + audio blind evaluation and randomized A/B audits.
+  3. **1:1 Pixel & Full-Speed Human Inspection**: 4-way keyframe alignment and real-time motion verification.
+  4. **Silicon Hardware Safety & Dual-Gate Code Audit**: Zero out-of-bounds memory access, zero data races, zero register spill, byte-identical cross-node determinism, and independent adversarial code reviews.
 
 ---
 
-## 6. Commercial Licensing, Idle-GPU Network & Contact
+## 🤝 Commercial Licensing, Idle-GPU Network & Contact
 
-- **Official Website (9hao Orange / OrangePro)**: 👉 **[https://v.nat6.net](https://v.nat6.net)**
-- **Direct Business & Partnership Email**: 👉 **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**
-- **Commercial Partnership Guide**: 👉 **[Commercial Licensing, API & Global GPU Network Guide](../COMMERCIAL.md)**
-
-We actively welcome global inquiries for:
-- **Commercial Engine Licensing** for cloud AI platforms and video generation products;
-- **API Platform Integration & Compute Partnerships** to co-launch multi-tier, high-margin AI video APIs;
-- **Global Idle-GPU Compute Network Onboarding (Any VRAM Size)** — connect idle datacenter, studio, or consumer GPUs into our global elastic network (including tiered **MiniMax H3** service framework participation);
-- **Enterprise Deployment & Upcoming Xihe Personal Desktop Edition** (one-click home/office deployment on RTX 4060 / 4080 / 3060 / 3090 / 4090 / 5090).
-
-Email us directly at **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**, visit **[https://v.nat6.net](https://v.nat6.net)**, or open a **[GitHub Issue](../../issues)** with your inquiry — our engineering and partnership team responds promptly.
+| Channel | Link | Purpose |
+|---|---|---|
+| 🌐 **Xihe Showcase & Interactive Blind A/B** | **[https://v.nat6.net/?lang=en](https://v.nat6.net/?lang=en)** | 5-language portal with synced 3-way audio/video blind comparison & `Xihe / Xihe-Max` toggle |
+| 🎬 **9Hao Online Studio** | **[https://v.nat6.net/studio](https://v.nat6.net/studio)** | Browser-based MiniMax H3 workbench powered directly by Xihe — zero GPU setup required |
+| ✉️ **Direct Business Email** | **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)** | Engine licensing, API platform integration, Serverless GPU clouds, custom SM120 optimization |
+| 📋 **Structured GitHub Intake** | **[Commercial Partnership Issue](https://github.com/ft54482/xihe-engine/issues/new?template=commercial-partnership.yml)** · **[Idle-GPU Network / Desktop Preview](https://github.com/ft54482/xihe-engine/issues/new?template=idle-gpu-network.yml)** | Fast routing to our engineering & partnerships team |
+| 📄 **Detailed Docs** | **[Hardware Benchmarks (`docs/BENCHMARKS.md`)](../BENCHMARKS.md)** · **[Commercial Guide (`docs/COMMERCIAL.md`)](../COMMERCIAL.md)** | Full specs, licensing tracks, and hardware roadmap |
 
 ---
 
 <p align="center">
   <strong>Xihe (羲和) — Drive the Sun. Weave Light &amp; Time.</strong><br/>
-  Powered by <a href="https://v.nat6.net">9hao Orange (OrangePro) · v.nat6.net</a> · Contact: <a href="mailto:yuxiang.han@gmail.com">yuxiang.han@gmail.com</a>
+  Showcase &amp; Online Studio: <a href="https://v.nat6.net/?lang=en">v.nat6.net</a> · <a href="https://v.nat6.net/studio">9Hao Studio</a> · Contact: <a href="mailto:yuxiang.han@gmail.com">yuxiang.han@gmail.com</a>
 </p>

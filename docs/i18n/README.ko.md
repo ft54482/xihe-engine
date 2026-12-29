@@ -14,17 +14,18 @@
 </p>
 
 <p align="center">
-  <a href="https://v.nat6.net"><img src="https://img.shields.io/badge/Official%20Site-v.nat6.net-FF6B00?style=for-the-badge" alt="9hao Orange / OrangePro(9号橙子) 공식 웹사이트 v.nat6.net" /></a>
-  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-10B981?style=for-the-badge" alt="비즈니스 및 GPU 네트워크 연락처 yuxiang.han@gmail.com" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Cold%20Start-4.5%C3%97%20Faster%20(~20s)-2563EB?style=for-the-badge" alt="콜드 스타트 4.5배 가속(약 20초)" /></a>
-  <a href="../BENCHMARKS.md"><img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25-7C3AED?style=for-the-badge" alt="호스트 메모리 95%~97% 절감" /></a>
+  <a href="https://v.nat6.net/?lang=ko#showcase"><img src="https://img.shields.io/badge/Live%203--Way%20Showcase-v.nat6.net-B87D23?style=for-the-badge" alt="Live Showcase v.nat6.net" /></a>
+  <a href="https://v.nat6.net/studio"><img src="https://img.shields.io/badge/9Hao%20Online%20Workbench-Open%20Studio-161513?style=for-the-badge" alt="9Hao Online Studio" /></a>
+  <a href="https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase"><img src="https://img.shields.io/badge/1080p%20Audio%20MP4-Showcase%20Release-272522?style=for-the-badge" alt="Showcase Release MP4" /></a>
+  <a href="mailto:yuxiang.han@gmail.com"><img src="https://img.shields.io/badge/Business%20%26%20GPU%20Network-yuxiang.han%40gmail.com-161513?style=for-the-badge" alt="Email yuxiang.han@gmail.com" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Engine-Pure%20C%2B%2B20%20%2F%20CUDA-00599C?style=flat-square&logo=cplusplus" alt="순수 C++20 / CUDA" />
-  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20Zero%20JIT-111827?style=flat-square" alt="Python 제로 · PyTorch 제로 · JIT 제로" />
-  <img src="https://img.shields.io/badge/Codebase-265K%2B%20LOC%20%7C%20Test%20Ratio%201.06%3A1-4F46E5?style=flat-square" alt="265K+ LOC · 테스트 비율 1.06:1" />
-  <img src="https://img.shields.io/badge/Hardware-PRO%206000%20%7C%205090%20%E2%86%92%204090%2F4080%2F3090%2F4060%2F3060%20%2B%20Desktop-76B900?style=flat-square&logo=nvidia" alt="하드웨어 및 데스크톱 에디션 로드맵" />
+  <img src="https://img.shields.io/badge/Pure%20C%2B%2B20%20%2F%20CUDA-265K%2B%20LOC-161513?style=flat-square" alt="Pure C++20 CUDA 265K+ LOC" />
+  <img src="https://img.shields.io/badge/Runtime-Zero%20Python%20%7C%20Zero%20PyTorch%20%7C%20PTX%3D0-272522?style=flat-square" alt="Zero Python Zero PyTorch PTX=0" />
+  <img src="https://img.shields.io/badge/Single%20RTX%205090-1.54%C3%97%20vs%20TELA-B87D23?style=flat-square" alt="1.54x vs TELA" />
+  <img src="https://img.shields.io/badge/Cloud%20Cold%20Start-4.5%C3%97%20(~20s)-272522?style=flat-square" alt="4.5x Cold Start" />
+  <img src="https://img.shields.io/badge/Host%20RAM--95%25%20to%20-97%25%20(~1.2%20GB)-161513?style=flat-square" alt="Host RAM" />
 </p>
 
 ---
@@ -35,6 +36,73 @@
 > - **265,000+ 줄의 순수 자체 개발 C++20 / CUDA**(**75,000+ 줄의 완전 재작성 네이티브 GPU 커널 라이브러리** + **137,000+ 줄의 자동화·계층별 비교 검증 코드**, 테스트/소스 비율 `1.06 : 1`)로, **Python 제로, PyTorch 제로, 오픈소스 딥러닝 프레임워크 의존 제로, 런타임 JIT 제로**;
 > - **시스템 수준 저층 혁신**: **4.5× 탄력적 초고속 콜드 스타트(`~90s → ~20s`)**, **호스트 상주 메모리 급감 `95%–97%`(`~1.2 GB`까지 압축)**, **하드웨어 의존 장벽의 급격한 하향**(32 GB 소비자용 단일 GPU에서 15초 풀 해상도 오디오·비디오 결합 생성을 안정 실행, 4090 / 4080 / 3090 / 4060 / 3060으로 지속 진화)으로 **적극적 탄력 셧다운**과 **다계층 API 수익 모델**을 현실로 만듭니다;
 > - **사업 포지셔닝(To B 심층 상업화 + C-end/개발자 API)**: **B2B 탄력 컴퓨팅 플랫폼, API 사업자, 기업 고객**에게 엔진 상업용 라이선스와 심층 상업화 맞춤형 협력을 제공하고, **C-end 사용자와 개발자**에게는 **[9号橙子(v.nat6.net)](https://v.nat6.net)**를 통해 가성비 높은 API 서비스와 향후 개인용 데스크톱 원클릭 배포 생태계를 제공합니다(본 저장소는 공개 역량 및 상업 협력 쇼케이스이며 **엔진 핵심 소스 코드는 비공개**입니다).
+
+---
+
+## 🎬 실기기 3채널 동기화 영상 비교 (단일 RTX 5090)
+
+> 모든 케이스는 **동일한 단일 NVIDIA RTX 5090 (32 GB, `sm_120`)**에서 공식 레퍼런스, `1344×768`, `seed=42`, 동일 프롬프트로 실측했습니다. 좌: MiniMax H3 공식(2K) · 중: TELA CLI · 우: **Xihe 순수 C++20 / CUDA 엔진**.
+>
+> 🔊 **[v.nat6.net에서 3채널 원본 오디오 블라인드 비교 및 Xihe-Max 전환](https://v.nat6.net/?lang=ko#showcase)** · 📥 **[1080p 원본 오디오 3채널 비교 MP4 (`v1.9.16-showcase`)](https://github.com/ft54482/xihe-engine/releases/tag/v1.9.16-showcase)**
+
+### 케이스 01 · 게임 UI 장비 교체 & 러닝 (`15.1s · Ref2VA · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=ko#showcase"><img src="../../assets/demos/case01_game_ui_3way.webp" alt="Case 01 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `337.2s`** vs TELA `505.6s` (**`1.50×` 고속 / `-33%`, 168.4초 절감**), `CONFIRM CONFIG` 및 입자 소멸 보존, `-14.7 LUFS` 무클리핑 오디오 · [▶ 1080p 원본 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case01_game_ui_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 4채널 키프레임 비교 펼치기 (Official / TELA / Xihe-Max / Xihe)</summary>
+<p align="center"><img src="../../assets/demos/case01_game_ui_4way_keyframes.jpg" alt="Case 01 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### 케이스 02 · 언더그라운드 Trap 탐정 MV (`10.1s · Ref2VA · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=ko#showcase"><img src="../../assets/demos/case02_trap_mv_3way.webp" alt="Case 02 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `212.8s`** vs TELA `332.4s` (**`1.56×` 고속 / `-36%`**), 영문 자막 `BROTHERS` 선명 보존, 방송급 **`-1.0 dBTP` 클린 오디오** (TELA `0.00 dBTP` 클리핑) · [▶ 1080p 원본 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case02_trap_mv_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 4채널 키프레임 비교 펼치기 (Official / TELA / Xihe-Max / Xihe)</summary>
+<p align="center"><img src="../../assets/demos/case02_trap_mv_4way_keyframes.jpg" alt="Case 02 4-Way Keyframes" width="100%" /></p>
+</details>
+
+### 케이스 03 · 듀오 마술사 무대 체인지 (`6.6s · I2VA · 1344×768`)
+
+<p align="center">
+  <a href="https://v.nat6.net/?lang=ko#showcase"><img src="../../assets/demos/case03_magicians_3way.webp" alt="Case 03 Official vs TELA vs Xihe" width="100%" /></a>
+</p>
+
+- **Xihe `110.4s`** vs TELA `178.4s` (**`1.62×` 고속 / `-38%`**), 짙은 연기 속 지팡이 연속성 유지 및 블라인드 평가 우승 · [▶ 1080p 원본 MP4](https://github.com/ft54482/xihe-engine/releases/download/v1.9.16-showcase/case03_magicians_3way_official_tela_xihe.mp4)
+
+<details>
+<summary>🔍 4채널 키프레임 비교 펼치기 (Official / TELA / Xihe-Max / Xihe)</summary>
+<p align="center"><img src="../../assets/demos/case03_magicians_4way_keyframes.jpg" alt="Case 03 4-Way Keyframes" width="100%" /></p>
+</details>
+
+---
+
+## 📊 실측 벤치마크 차트 (RTX 5090 속도 & 시스템 혁신)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-speed-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-speed-overview-light.svg" />
+    <img src="../../assets/charts/xihe-speed-overview-light.svg" alt="Xihe vs Xihe-Max vs TELA End-to-End Speed Benchmark" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/charts/xihe-systems-impact-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/charts/xihe-systems-impact-light.svg" />
+    <img src="../../assets/charts/xihe-systems-impact-light.svg" alt="Xihe Bare-Metal Systems Economics" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -225,7 +293,7 @@ flowchart TB
 - **글로벌 유휴 GPU 보유자 / 데이터센터·스튜디오(VRAM 용량 무관)**: 향후 **글로벌 탄력 컴퓨팅 네트워크(MiniMax H3 전체 서비스 프레임워크의 계층별 참여 포함)** 연동 신청을 접수해 유휴 컴퓨팅 자원의 수익화를 지원;
 - **기업 도입 및 향후 개인용 데스크톱 에디션 얼리 액세스**: 프라이빗 배포, 가정·사무실용 4060/4080/3060/3090/4090/5090 하드웨어 원클릭 활용 컨설팅.
 
-> **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**으로 직접 이메일을 보내거나, **[https://v.nat6.net](https://v.nat6.net)**을 방문하거나, 본 저장소에 **[GitHub Issue](../../issues)**를 등록해 제휴 요구 사항과 GPU/플랫폼 정보를 남겨 주세요. 엔지니어링 및 비즈니스 팀이 즉시 응답드리겠습니다.
+> **[yuxiang.han@gmail.com](mailto:yuxiang.han@gmail.com)**으로 직접 이메일을 보내거나, **[https://v.nat6.net](https://v.nat6.net)**을 방문하거나, 본 저장소에 **[GitHub Issue](https://github.com/ft54482/xihe-engine/issues/new/choose)**를 등록해 제휴 요구 사항과 GPU/플랫폼 정보를 남겨 주세요. 엔지니어링 및 비즈니스 팀이 즉시 응답드리겠습니다.
 
 ---
 
